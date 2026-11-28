@@ -1,0 +1,26 @@
+import { ExternalLink } from "lucide-react";
+import type { Project } from "~/data/projects";
+import { track } from "~/lib/analytics";
+
+export function ProjectCard({ p }: { p: Project }) {
+  const href = p.target ?? `https://${p.sub}.mad-ben.dev`;
+  return (
+    <li className="flex flex-col gap-2 rounded-lg border border-ink/20 p-4 transition-colors hover:border-accent">
+      <h3 className="font-display text-lg font-semibold">{p.title}</h3>
+      <p className="flex-1 text-sm text-ink/80">{p.blurb}</p>
+      <div className="flex flex-wrap gap-3 text-sm">
+        <a
+          href={href}
+          onClick={() => track("outbound_click", { sub: p.sub, kind: "live" })}
+          className="flex min-h-11 items-center gap-1 underline"
+        >
+          {p.sub}.mad-ben.dev <ExternalLink size={14} aria-hidden="true" />
+          <span className="sr-only">(opens project)</span>
+        </a>
+        <a href={`https://github.com/${p.repo}`} className="flex min-h-11 items-center underline">
+          Source
+        </a>
+      </div>
+    </li>
+  );
+}

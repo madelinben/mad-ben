@@ -1,0 +1,35 @@
+name: Deploy
+# Deploys the Worker. Cloudflare is only ever changed from here (never from a laptop or Claude).
+# Required repo secrets: CLOUDFLARE_API_TOKEN (new token created just for this repo), CLOUDFLARE_ACCOUNT_ID.
+# Optional: VITE_GTM_ID, VITE_SERVICE_EMAIL. Do NOT also enable Workers Builds.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint && pnpm ts-check && pnpm test
+      - run: pnpm build
+        env:
+          VITE_GTM_ID: ${{ secrets.VITE_GTM_ID }}
+          VITE_SERVICE_EMAIL: ${{ secrets.VITE_SERVICE_EMAIL }}
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          packageManager: pnpm

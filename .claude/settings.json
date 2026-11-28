@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(wrangler:*)",
+      "Bash(npx wrangler:*)",
+      "Bash(pnpm wrangler:*)",
+      "Bash(pnpm dlx wrangler:*)",
+      "Bash(pnpm exec wrangler:*)",
+      "Bash(cloudflared:*)",
+      "Bash(*wrangler *)",
+      "mcp__claude_ai_Cloudflare_Developer_Platform",
+      "mcp__plugin_cloudflare_cloudflare"
+    ]
+  }
+}

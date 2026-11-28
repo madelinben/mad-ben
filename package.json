@@ -1,0 +1,49 @@
+{
+  "name": "mad-ben",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "preinstall": "npx only-allow pnpm",
+    "dev": "vite dev",
+    "build": "vite build",
+    "ts-check": "tsc --noEmit",
+    "lint": "biome check ./src",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@cloudflare/vite-plugin": "1.42.3",
+    "@tanstack/react-router": "1.170.42",
+    "@tanstack/react-start": "1.168.61",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.16",
+    "@cloudflare/workers-types": "^4.0.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "@tanstack/router-plugin": "1.168.18",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.7.0",
+    "vite": "^7.3.7",
+    "vite-tsconfig-paths": "^5.1.4",
+    "vitest": "^3.0.0",
+    "wrangler": "4.105.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "undici": ">=7.30.1",
+      "sharp": ">=0.35.5",
+      "tinypool": ">=2.1.2"
+    }
+  }
+}

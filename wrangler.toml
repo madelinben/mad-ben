@@ -1,0 +1,18 @@
+name = "mad-ben"
+compatibility_date = "2025-06-26"
+compatibility_flags = ["nodejs_compat"]
+main = "@tanstack/react-start/server-entry"
+assets = { directory = "dist/client" }
+
+# Apex + wildcard (project aliases handled by src/start.ts). Routes attach on deploy via GitHub Actions.
+# Wildcard needs a proxied wildcard DNS record on the zone: see docs/deployment/SETUP.md (manual, user-owned).
+routes = [
+  { pattern = "mad-ben.dev", custom_domain = true },
+  { pattern = "*.mad-ben.dev/*", zone_name = "mad-ben.dev" },
+]
+
+[vars]
+NODE_ENV = "production"
+
+[observability]
+enabled = true

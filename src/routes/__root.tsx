@@ -1,0 +1,71 @@
+import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import { CookieConsent } from "~/components/CookieConsent";
+import { Shell } from "~/components/Shell";
+import "~/styles/app.css";
+
+const SITE = "https://mad-ben.dev";
+
+export const Route = createRootRoute({
+  head: () => ({
+    meta: [
+      { charSet: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { title: "mad-ben.dev | Software developer portfolio" },
+      {
+        name: "description",
+        content:
+          "Software developer building useful, well-made tools. Home of get-out-there.app, Music Studio and more.",
+      },
+    ],
+    links: [
+      { rel: "canonical", href: SITE },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    scripts: [
+      // Consent Mode v2: denied by default, before any analytics script can load.
+      {
+        children:
+          "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});",
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            { "@type": "WebSite", name: "mad-ben.dev", url: SITE },
+            {
+              "@type": "Person",
+              name: "Ben",
+              url: SITE,
+              sameAs: ["https://github.com/madelinben"],
+            },
+          ],
+        }),
+      },
+    ],
+  }),
+  notFoundComponent: () => (
+    <>
+      <h1 className="font-display text-4xl font-bold">Page not found</h1>
+      <p className="mt-3">
+        <a className="underline" href="/">
+          Go home
+        </a>
+      </p>
+    </>
+  ),
+  component: () => (
+    <html lang="en-GB">
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        <Shell>
+          <Outlet />
+        </Shell>
+        <CookieConsent />
+        <Scripts />
+      </body>
+    </html>
+  ),
+});
