@@ -1,21 +1,32 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+const email = import.meta.env.VITE_SERVICE_EMAIL as string | undefined;
+
 export const Route = createFileRoute("/contact")({
   head: () => ({ meta: [{ title: "Contact | mad-ben.dev" }] }),
   component: () => (
     <>
       <h1 className="font-display text-4xl font-bold">Contact</h1>
-      <div className="mt-4 max-w-prose space-y-4">
-        <p>Email is the best way to reach me. There is no form on this site.</p>
-        <p>
-          <a
-            className="underline"
-            href={`mailto:${import.meta.env.VITE_SERVICE_EMAIL ?? "hello@mad-ben.dev"}`}
-          >
-            Send an email
+      <ul className="mt-4 max-w-prose space-y-3">
+        {email && (
+          <li>
+            <a className="underline" href={`mailto:${email}`}>
+              Email
+            </a>
+          </li>
+        )}
+        <li>
+          <a className="underline" href="https://www.linkedin.com/in/madelinben/">
+            LinkedIn
           </a>
-        </p>
-      </div>
+        </li>
+        <li>
+          <a className="underline" href="https://github.com/madelinben">
+            GitHub
+          </a>
+        </li>
+      </ul>
+      <p className="mt-4 text-sm text-ink/70">There is no contact form on this site.</p>
     </>
   ),
 });

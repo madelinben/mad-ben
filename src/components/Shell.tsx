@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 const NAV = [
   { to: "/projects", label: "Projects" },
+  { to: "/experience", label: "Experience" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;

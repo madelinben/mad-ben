@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ProjectCard } from "~/components/ProjectCard";
+import { ARCHIVE } from "~/data/archive";
 import { PROJECTS, type ProjectCategory } from "~/data/projects";
 
 export const Route = createFileRoute("/projects/")({
@@ -36,6 +37,27 @@ function Projects() {
           </ul>
         </section>
       ))}
+      <section aria-labelledby="archive" className="mt-14">
+        <h2 id="archive" className="font-display text-2xl font-bold">
+          Earlier work
+        </h2>
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+          {ARCHIVE.map((a) => (
+            <li key={a.title} className="rounded-lg border border-ink/20 p-4">
+              <h3 className="font-display text-lg font-semibold">{a.title}</h3>
+              <p className="mt-1 text-sm text-ink/80">{a.blurb}</p>
+              {a.repo && (
+                <a
+                  className="mt-2 inline-flex min-h-11 items-center underline"
+                  href={`https://github.com/${a.repo}`}
+                >
+                  Source
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
     </>
   );
 }

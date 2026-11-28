@@ -7,13 +7,22 @@ export const Route = createFileRoute("/about")({
       <h1 className="font-display text-4xl font-bold">About</h1>
       <div className="mt-4 max-w-prose space-y-4">
         <p>
-          I am a software developer who builds small, well-made tools. Everything here is free to
-          use.
+          I am Ben, a full stack web developer and Software Engineering graduate. I started with a
+          delivery route app for a florist, then spent three years at Eden Ecommerce building
+          ecommerce, email, AI automation and digital content systems.
         </p>
         <p>
-          Projects are listed on the{" "}
+          Outside work I build small, free tools for hobbies: sport scoring, running, planning and
+          music. They live on subdomains of this site and are open to use.
+        </p>
+        <p>
+          See my{" "}
+          <a className="underline" href="/experience">
+            experience
+          </a>{" "}
+          and{" "}
           <a className="underline" href="/projects">
-            projects page
+            projects
           </a>
           .
         </p>

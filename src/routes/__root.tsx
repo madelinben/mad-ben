@@ -14,7 +14,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Software developer building useful, well-made tools. Home of get-out-there.app, Music Studio and more.",
+          "Software developer building useful, well-made tools. Full stack developer. Home of get-out-there.app, Music Studio and more.",
       },
     ],
     links: [

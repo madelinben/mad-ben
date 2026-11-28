@@ -17,8 +17,8 @@ function Home() {
             Useful things, carefully made.
           </h1>
           <p className="mt-4 max-w-prose text-lg text-ink/80">
-            I build fast, accessible web apps and small tools for real hobbies: sport, running,
-            music and getting people outside.
+            Full stack developer. I build fast, accessible web apps and small tools for real
+            hobbies: sport, running, music and getting people outside.
           </p>
           <Link
             to="/projects"

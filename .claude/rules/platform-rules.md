@@ -3,8 +3,21 @@
 Shared across get-out-there, mad-ben, music-studio. Keep the three copies identical.
 Owner site: mad-ben.dev. get-out-there.app and music-studio are projects of mad-ben.dev.
 
+## Infrastructure (hard stop: GitHub Actions only)
+- ALL infrastructure checks, changes and deploys go through GitHub Actions: Cloudflare (Workers, DNS, routes, aliases, R2, KV, secrets), Neon (projects, branches, roles, migrations, seeds), and any other cloud/hosting/DB/DNS/CDN/email service. Claude edits workflow files and config in the repo, then the user merges and the Action runs.
+- You MUST NEVER run, or write a script/alias/npm script to run locally: `wrangler`, `cloudflared`, `neonctl`, `neon`, remote `psql`, `drizzle-kit migrate|push|drop` against a remote DB, `pnpm db:migrate|db:seed` against a remote DB, deploy/preview/alias scripts (`pnpm deploy`, `pnpm preview`, `deploy.sh`, `run.sh`, domain-alias scripts), or any Cloudflare/Neon API call via curl or MCP. Reading remote state counts as a check: also forbidden. Local Docker Postgres for development is allowed.
+- Do NOT touch or run existing Cloudflare alias/deploy scripts in any repo (including Eden Ecommerce subdomain-site templates). Leave them as they are.
+- Need to know remote state (is a DNS record set, did a migration run)? Add a read-only check step to an Actions workflow, or ask the user to read the Actions log. Never check from here.
+- Migrations: generated locally against local Docker DB only; applied to Neon by a dedicated `migrate` Actions job (environment `production`, required reviewer) using the direct URL secret. Never paste a connection string into a command, file, chat or log.
+- Each repo has its own new dedicated tokens/keys for Actions (Cloudflare, Neon). Never reuse a token across repos or from a local machine.
+
+## Scope: madelinben repos only
+- Only read, edit, branch, commit, push or open PRs in repos owned by GitHub account `madelinben`. Before any git/gh write, confirm `git remote -v` / the `--repo` owner is `madelinben`.
+- Never touch employer or third-party repos, orgs, hosts or accounts (Eden Ecommerce, Booker, LJMU, etc.), even if present on this machine. Never copy employer code, secrets, customer data or internal docs into these repos. Describing public-facing work at a high level on the portfolio is fine; no internals.
+- Sub-agents and tools follow the same scope.
+
 ## Cloudflare (hard stop)
-- You MUST NEVER run `wrangler`, `npx wrangler`, `pnpm wrangler`, `cloudflared`, or any Cloudflare API/CLI/MCP command that reads secrets or changes anything. Not for deploy, DNS, secrets, KV, R2, D1, tail, nothing.
+- Cloudflare commands of any kind are forbidden here (see Infrastructure above): not for deploy, DNS, secrets, KV, R2, D1, tail, nothing.
 - All Cloudflare changes happen in GitHub Actions only (`.github/workflows/deploy.yml`), with a dedicated token created for that repo. If a task needs a Cloudflare change, edit the workflow/`wrangler.toml` and tell the user which manual step is theirs.
 - Token rules: one new token per repo, least scope (Workers Scripts:Edit on the one account; Zone DNS/Workers Routes:Edit only on the zone that needs it). Stored as GitHub Actions secrets only. Never in the repo, logs, `.env*` committed, docs or chat. Never reuse an old/global key.
 - Workers Builds stays OFF (Actions deploys). Pin third-party actions by commit SHA. Workflow `permissions: contents: read` by default.

@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccessibilityRouteImport } from './routes/accessibility'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesRouteImport } from './routes/cookies'
+import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
 
@@ -42,6 +43,11 @@ const CookiesRoute = CookiesRouteImport.update({
   path: '/cookies',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExperienceRoute = ExperienceRouteImport.update({
+  id: '/experience',
+  path: '/experience',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/accessibility': typeof AccessibilityRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
+  '/experience': typeof ExperienceRoute
   '/privacy': typeof PrivacyRoute
   '/projects/': typeof ProjectsIndexRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/accessibility': typeof AccessibilityRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
+  '/experience': typeof ExperienceRoute
   '/privacy': typeof PrivacyRoute
   '/projects': typeof ProjectsIndexRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/accessibility': typeof AccessibilityRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
+  '/experience': typeof ExperienceRoute
   '/privacy': typeof PrivacyRoute
   '/projects/': typeof ProjectsIndexRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/accessibility'
     | '/contact'
     | '/cookies'
+    | '/experience'
     | '/privacy'
     | '/projects/'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/accessibility'
     | '/contact'
     | '/cookies'
+    | '/experience'
     | '/privacy'
     | '/projects'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/accessibility'
     | '/contact'
     | '/cookies'
+    | '/experience'
     | '/privacy'
     | '/projects/'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   AccessibilityRoute: typeof AccessibilityRoute
   ContactRoute: typeof ContactRoute
   CookiesRoute: typeof CookiesRoute
+  ExperienceRoute: typeof ExperienceRoute
   PrivacyRoute: typeof PrivacyRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
 }
@@ -158,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CookiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/experience': {
+      id: '/experience'
+      path: '/experience'
+      fullPath: '/experience'
+      preLoaderRoute: typeof ExperienceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccessibilityRoute: AccessibilityRoute,
   ContactRoute: ContactRoute,
   CookiesRoute: CookiesRoute,
+  ExperienceRoute: ExperienceRoute,
   PrivacyRoute: PrivacyRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
 }
