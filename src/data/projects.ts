@@ -21,7 +21,7 @@ export const PROJECTS: readonly Project[] = [
     blurb: "Local events, clubs and things to do across the UK.",
     category: "platform",
     target: GOT,
-    repo: "madelinben/get-out-there",
+    repo: "madelinben/get-out-there-website",
   },
   {
     sub: "music-studio",
