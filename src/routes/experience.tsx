@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ROLES, SKILLS } from "~/data/experience";
+import { AWARDS, INTERESTS, ROLES, SKILLS } from "~/data/experience";
+
+const KIND_LABEL = { work: "Work", education: "Education", volunteering: "Volunteering" } as const;
 
 export const Route = createFileRoute("/experience")({
   head: () => ({ meta: [{ title: "Experience | mad-ben.dev" }] }),
@@ -11,8 +13,8 @@ function Experience() {
     <>
       <h1 className="font-display text-4xl font-bold">Experience</h1>
       <p className="mt-2 max-w-prose text-ink/80">
-        The journey so far, newest first: from a degree and a florist's delivery app to full stack
-        work on ecommerce, email and AI.
+        The journey so far, newest first: from volunteering and a degree to a florist's delivery app and
+        full stack work on ecommerce, email and AI.
       </p>
       <ol className="mt-10 border-l-2 border-ink/20 pl-6 sm:pl-10">
         {ROLES.map((r, i) => (
@@ -31,7 +33,7 @@ function Experience() {
               {r.period}
               <span className="sr-only">, </span>
               <span className="ml-2 font-normal normal-case tracking-normal text-ink/70">
-                {r.kind === "education" ? "Education" : "Work"}
+                {KIND_LABEL[r.kind]}
               </span>
             </p>
             <h2 className="font-display mt-1 text-2xl font-bold">{r.title}</h2>
@@ -56,6 +58,27 @@ function Experience() {
           </div>
         ))}
       </dl>
+      <h2 className="font-display mt-14 text-2xl font-bold">Away from the keyboard</h2>
+      <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+        {INTERESTS.map((i) => (
+          <li key={i.title}>
+            <p className="font-semibold">{i.title}</p>
+            <p className="text-ink/80">{i.detail}</p>
+          </li>
+        ))}
+      </ul>
+      <h2 className="font-display mt-14 text-2xl font-bold">Awards</h2>
+      <ul className="mt-4 space-y-2">
+        {AWARDS.map((a) => (
+          <li key={a.title}>
+            <span className="font-semibold">{a.title}</span>
+            <span className="text-ink/70">
+              {" "}
+              · {a.org} · {a.date}
+            </span>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }

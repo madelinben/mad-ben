@@ -8,19 +8,21 @@ export const Route = createFileRoute("/about")({
       <div className="mt-4 max-w-prose space-y-4">
         <p>
           I am Ben, a full stack web developer and Software Engineering graduate of Liverpool John
-          Moores University. I started with a delivery route app for a florist, then spent three
-          years at Eden Ecommerce building ecommerce, email, AI automation and digital content
-          systems.
+          Moores University. I started with a delivery route app for a florist, and since late 2023
+          I have been a developer at Eden Ecommerce, building ecommerce, email, AI automation and
+          digital content systems on Next.js, React Native and PHP.
         </p>
         <p>
           I like owning a feature from idea to production: a TypeScript, React and Node stack, with
-          integrations such as Shopify, Google Ads and Spotify, and a habit of keeping things fast
-          and accessible. I am detail-oriented, self-managed and happy working inside a team.
+          integrations such as Shopify, Google Ads and Spotify, and a habit of keeping things fast,
+          reliable and accessible. I am detail-oriented, self-managed and happy working inside a
+          team, which comes from years of retail and hospitality work, supervising new staff and
+          volunteering as a youth leader.
         </p>
         <p>
-          Outside work I build small, free tools for hobbies: sport scoring, running, planning and
-          music. I also like creative code (p5.js and Three.js), small games and embedded projects
-          in C++ and C#. The tools are open to use from the projects page.
+          Away from the keyboard I run, hike, play padel and guitar, and hold a karate black belt.
+          That is where the small, free tools on this site come from: sport scoring, running,
+          planning and music, all open to use from the projects page.
         </p>
         <p>
           Find me on{" "}

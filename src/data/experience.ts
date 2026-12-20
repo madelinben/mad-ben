@@ -1,5 +1,5 @@
 export type Role = {
-  kind: "work" | "education";
+  kind: "work" | "education" | "volunteering";
   title: string;
   org: string;
   period: string;
@@ -8,20 +8,23 @@ export type Role = {
 };
 
 // High-level public descriptions only. No employer internals, customer data or references.
+// Newest first by start date.
 export const ROLES: readonly Role[] = [
   {
     kind: "work",
     title: "Software Developer",
     org: "Eden Ecommerce Ltd",
-    period: "3 years",
+    period: "Nov 2023 – Present",
     summary:
-      "Full stack developer across the company's ecommerce, email, digital content and backend systems.",
+      "Full stack developer across the company's ecommerce, email, digital content and backend systems. Hybrid, Chester.",
     highlights: [
       "Ecommerce website built around Core Web Vitals performance.",
       "Internal email system on AWS SES, plus AI automations for email content generation, campaign delivery and customer service replies using the AI SDK and model tool calls.",
-      "C360: a website and mobile application for digital ebook content.",
-      "Backend systems for product data, stock and warehouse information.",
-      "Led the Shopify backend system that syncs internal product data to multiple Shopify stores and on to further marketplaces through scheduled jobs.",
+      "C360: a website and mobile application for digital ebook content, built with Next.js and React Native alongside the frontend team.",
+      "Backend systems for product, order, stock and warehouse data: new features, package updates, faster server and database queries, and working through error logs.",
+      "Server resilience: Ansible configuration roles and unit testing to improve stability.",
+      "Led the Shopify integration that syncs product data and order fulfilment to multiple Shopify stores and on to further marketplaces, with batching, bulk operations and scheduled jobs.",
+      "Wired new frontend features to new or updated Next.js and PHP API endpoints.",
       "Led the internal hub dashboard for customer user data CRUD.",
       "Led upgrade projects across the platform.",
       "Led the department subdomain sites: a template project and AI-assisted workflow that lets teams ship new pages fast on Cloudflare Workers.",
@@ -43,11 +46,72 @@ export const ROLES: readonly Role[] = [
     kind: "education",
     title: "BSc Software Engineering",
     org: "Liverpool John Moores University",
-    period: "Graduate",
+    period: "Sep 2018 – Aug 2023",
     summary:
-      "Final year project: an order management system showing the efficiency of big data algorithms.",
-    highlights: [],
+      "Software Engineering degree. Dissertation: an order management system showing the efficiency of big data algorithms.",
+    highlights: [
+      "Group projects in contemporary software development, distributed and embedded systems, data structures, object oriented systems and software engineering.",
+      "Modules including cloud computing, user experience design, database development, web technologies, algorithms and research skills.",
+      "Member of the Running Society.",
+    ],
   },
+  {
+    kind: "education",
+    title: "A-Levels",
+    org: "Fullbrook Sixth Form",
+    period: "2016 – 2018",
+    summary:
+      "A-Levels in Computer Science and Product Design, plus the Extended Project Qualification. AS-Levels in Mathematics and Physics.",
+    highlights: [
+      "Computer Science project: a projectile simulator.",
+      "Extended Project: a report on the effect AI development and adoption will have on society.",
+    ],
+  },
+  {
+    kind: "work",
+    title: "Retail, butchery and hospitality",
+    org: "Part-time roles alongside study",
+    period: "2016 – 2023",
+    summary:
+      "Seven years of customer-facing work in a farm shop, a butcher's and pubs and restaurants.",
+    highlights: [
+      "Team working and planning with colleagues to keep a high-quality service.",
+      "Clear communication with customers, including advice and handling complaints.",
+      "Stock control, inventory checks and ordering, to hygiene and safety standards.",
+      "Managed and supervised newly appointed staff.",
+    ],
+  },
+  {
+    kind: "volunteering",
+    title: "Young Leader",
+    org: "2nd New Haw Badgers Cub Group",
+    period: "Sep 2013 – Jun 2018",
+    summary:
+      "Supported the adult leaders to plan, organise and lead the programme and activities for children.",
+    highlights: [
+      "Leadership training: responsibility, interpersonal skills, working with challenging behaviour and disability awareness, plus first aid.",
+    ],
+  },
+];
+
+export const AWARDS: readonly { title: string; org: string; date: string }[] = [
+  {
+    title: "Shodan, 1st Dan Black Belt",
+    org: "UK Seiki Juku Karate Organisation",
+    date: "Jun 2016",
+  },
+  { title: "Gold Level", org: "The Duke of Edinburgh's Award", date: "Jun 2016" },
+];
+
+export const INTERESTS: readonly { title: string; detail: string }[] = [
+  {
+    title: "Running",
+    detail: "parkrun, Strava and the university Running Society.",
+  },
+  { title: "Hiking and the outdoors", detail: "Walks, summits and ticking off lists like the Wainwrights." },
+  { title: "Padel", detail: "Playing it, and scoring it with Padel Scorer." },
+  { title: "Guitar and music", detail: "School lessons started it; Music Studio keeps it going." },
+  { title: "Karate", detail: "1st Dan black belt." },
 ];
 
 export const SKILLS: readonly { group: string; items: readonly string[] }[] = [
@@ -75,7 +139,15 @@ export const SKILLS: readonly { group: string; items: readonly string[] }[] = [
   },
   {
     group: "Platform and delivery",
-    items: ["Cloudflare Workers", "Vercel", "Docker", "GitHub Actions", "GitLab CI", "Bash"],
+    items: [
+      "Cloudflare Workers",
+      "Vercel",
+      "Docker",
+      "GitHub Actions",
+      "GitLab CI",
+      "Bash",
+      "Ansible",
+    ],
   },
   {
     group: "Creative and embedded",
@@ -91,6 +163,7 @@ export const SKILLS: readonly { group: string; items: readonly string[] }[] = [
       "Postman and Swagger",
       "Jira and Slack",
       "Cursor",
+      "Unit testing",
     ],
   },
 ];

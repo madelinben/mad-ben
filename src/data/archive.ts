@@ -21,6 +21,16 @@ export const ARCHIVE: readonly ArchiveProject[] = [
     view: "https://madelinben.github.io/arcade-canvas/",
   },
   {
+    title: "Electronic Programme Guide",
+    blurb: "University project building a TV programme guide.",
+    repo: "madelinben/programme-guide",
+  },
+  {
+    title: "Projectile Simulator",
+    blurb: "A-Level Computer Science project simulating projectile motion.",
+    repo: "madelinben/projectile-simulator",
+  },
+  {
     title: "Order Management System",
     blurb: "University final year project on big data algorithms, TypeScript and Node.js.",
   },
