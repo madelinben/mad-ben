@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/about")({
   head: () => ({ meta: [{ title: "About | mad-ben.dev" }] }),
@@ -17,13 +17,13 @@ export const Route = createFileRoute("/about")({
         </p>
         <p>
           See my{" "}
-          <a className="underline" href="/experience">
+          <Link className="underline" to="/experience">
             experience
-          </a>{" "}
+          </Link>{" "}
           and{" "}
-          <a className="underline" href="/projects">
+          <Link className="underline" to="/projects">
             projects
-          </a>
+          </Link>
           .
         </p>
       </div>

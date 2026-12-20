@@ -1,4 +1,4 @@
-import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import { createRootRoute, HeadContent, Link, Outlet, Scripts } from "@tanstack/react-router";
 import { CookieConsent } from "~/components/CookieConsent";
 import { Shell } from "~/components/Shell";
 import "~/styles/app.css";
@@ -19,7 +19,7 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "canonical", href: SITE },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.svg`, type: "image/svg+xml" },
     ],
     scripts: [
       // Consent Mode v2: denied by default, before any analytics script can load.
@@ -48,9 +48,9 @@ export const Route = createRootRoute({
     <>
       <h1 className="font-display text-4xl font-bold">Page not found</h1>
       <p className="mt-3">
-        <a className="underline" href="/">
+        <Link className="underline" to="/">
           Go home
-        </a>
+        </Link>
       </p>
     </>
   ),

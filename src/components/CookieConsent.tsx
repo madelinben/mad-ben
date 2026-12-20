@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { applyConsent, readConsent } from "~/lib/consent";
 
@@ -23,9 +24,9 @@ export function CookieConsent() {
       <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-3">
         <p className="min-w-0 flex-1 text-sm">
           Optional analytics cookies help improve this site. Off unless you accept. See{" "}
-          <a className="underline" href="/cookies">
+          <Link className="underline" to="/cookies">
             cookies
-          </a>
+          </Link>
           .
         </p>
         <button
