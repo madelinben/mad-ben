@@ -17,7 +17,8 @@ export const Route = createFileRoute("/about")({
           integrations such as Shopify, Google Ads and Spotify, and a habit of keeping things fast,
           reliable and accessible. I am detail-oriented, self-managed and happy working inside a
           team, which comes from years of retail and hospitality work, supervising new staff and
-          volunteering as a youth leader.
+          volunteering as a youth leader. My CliftonStrengths lead with Positivity, Restorative,
+          Developer, Learner and Input.
         </p>
         <p>
           Away from the keyboard I run weekly with CHSTR, a Chester run club, try football and

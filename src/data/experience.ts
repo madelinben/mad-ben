@@ -135,6 +135,29 @@ export const STRENGTHS: readonly { title: string; detail: string }[] = [
   },
 ];
 
+/** Gallup CliftonStrengths, completed through work in May 2024. Descriptions are in my own words. */
+export const CLIFTON = {
+  date: "May 2024",
+  lead: "Relationship Building",
+  top5: [
+    {
+      name: "Positivity",
+      how: "Brings energy and encouragement, and celebrates progress with the team.",
+    },
+    {
+      name: "Restorative",
+      how: "Enjoys diagnosing what is broken and fixing it, from error logs to server resilience.",
+    },
+    {
+      name: "Developer",
+      how: "Spots and backs other people's growth, as a youth leader and when onboarding new staff.",
+    },
+    { name: "Learner", how: "Energised by the process of picking up new tools, stacks and subjects." },
+    { name: "Input", how: "Curious and thorough: gathers information and resources before deciding." },
+  ],
+  next5: ["Strategic", "Achiever", "Arranger", "Analytical", "Includer"],
+} as const;
+
 export const SKILLS: readonly { group: string; items: readonly string[] }[] = [
   {
     group: "Web",
