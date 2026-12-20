@@ -21,8 +21,27 @@ export const ARCHIVE: readonly ArchiveProject[] = [
     view: "https://madelinben.github.io/arcade-canvas/",
   },
   {
+    title: "Home Environment Embedded System",
+    blurb:
+      "Group IoT environmental monitor on an ESP32 in C++ with FreeRTOS. I led sprints on menu navigation, button debounce and a double-buffered screen.",
+    repo: "madelinben/embedded-systems",
+  },
+  {
+    title: "Cloud Computing",
+    blurb:
+      "A virtualised environment for a Node server, React frontend and MongoDB nodes, with load balancing, RabbitMQ messaging and leader election that copes with dead nodes.",
+    repo: "madelinben/cloud-computing",
+  },
+  {
+    title: "Recipe Book",
+    blurb:
+      "Installable web app for managing recipes: Angular and Bootstrap frontend, Laravel backend with role-based authentication and a MySQL database.",
+    repo: "madelinben/recipe-book",
+  },
+  {
     title: "Electronic Programme Guide",
-    blurb: "Electronic programme guide built at university.",
+    blurb:
+      "Team-built Java console TV guide drawing live listings into an ASCII grid. I led the weekly scrums and kept the UML designs.",
     repo: "madelinben/programme-guide",
   },
   {
@@ -32,6 +51,7 @@ export const ARCHIVE: readonly ArchiveProject[] = [
   },
   {
     title: "Order Management System",
-    blurb: "University final year project on big data algorithms, TypeScript and Node.js.",
+    blurb:
+      "Dissertation: a JWT-secured React and Express order system comparing MySQL and MongoDB and five sorting algorithms on Big O efficiency.",
   },
 ];

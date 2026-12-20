@@ -34,24 +34,26 @@ export const ROLES: readonly Role[] = [
     kind: "work",
     title: "Software Developer Intern",
     org: "Booker Flower and Gifts Ltd",
-    period: "2020",
+    period: "Mar – May 2021",
     summary:
-      "Planned, documented and built a delivery route application that plots deliveries from customer order sheets.",
+      "Built on the company's existing software to deliver an order management dashboard and a route map for delivery drivers.",
     highlights: [
-      "Extended existing software with new features.",
-      "Worked directly with the business owners.",
+      "Ran requirements consultations with the business owners, balancing design choices against time and cost.",
+      "Planned independent features, scheduled Agile sprints and organised the documentation workflow and development pipelines.",
+      "Secured connections to integrated endpoints with verified user access levels.",
+      "Wrote a routine script to collect, organise and store order data from a third-party source.",
     ],
   },
   {
     kind: "education",
-    title: "BSc Software Engineering",
+    title: "BSc (Hons) Software Engineering",
     org: "Liverpool John Moores University",
-    period: "Sep 2018 – Aug 2023",
+    period: "2018 – 2023",
     summary:
-      "Software Engineering degree. Dissertation: an order management system showing the efficiency of big data algorithms.",
+      "BCS-accredited Software Engineering degree. Dissertation: an order management system showing the efficiency of big data algorithms.",
     highlights: [
-      "Group projects in contemporary software development, distributed and embedded systems, data structures, object oriented systems and software engineering.",
-      "Modules including cloud computing, user experience design, database development, web technologies, algorithms and research skills.",
+      "Group projects in embedded IoT, cloud computing, data structures, object oriented systems and software engineering, often leading sprints.",
+      "Modules including computer systems, programming language theory, software engineering principles, data structures and algorithms, mobile and web development, database systems and professional development.",
       "Member of the Running Society.",
     ],
   },
@@ -94,13 +96,17 @@ export const ROLES: readonly Role[] = [
   },
 ];
 
-export const AWARDS: readonly { title: string; org: string; date: string }[] = [
+export const AWARDS: readonly { title: string; org: string; detail: string }[] = [
   {
     title: "Shodan, 1st Dan Black Belt",
     org: "UK Seiki Juku Karate Organisation",
-    date: "Jun 2016",
+    detail: "Taught students from beginner to advanced, adjusting to their age and skill level.",
   },
-  { title: "Gold Level", org: "The Duke of Edinburgh's Award", date: "Jun 2016" },
+  {
+    title: "Bronze, Silver and Gold Level",
+    org: "The Duke of Edinburgh's Award",
+    detail: "Physical, skill, volunteering, expedition and residential sections at Gold.",
+  },
 ];
 
 export const INTERESTS: readonly { title: string; detail: string }[] = [
@@ -172,8 +178,23 @@ export const SKILLS: readonly { group: string; items: readonly string[] }[] = [
     ],
   },
   {
+    group: "Languages",
+    items: ["TypeScript", "JavaScript (ES6)", "PHP", "Python", "Java", "C#", "C++"],
+  },
+  {
     group: "Backend and data",
-    items: ["Express.js", "GraphQL", "PHP", "MySQL", "Prisma ORM", "JWT", "Firebase"],
+    items: [
+      "Express.js",
+      "GraphQL",
+      "Laravel",
+      "ASP.NET",
+      "MySQL",
+      "MongoDB",
+      "MSSQL",
+      "Prisma ORM",
+      "JWT",
+      "Firebase",
+    ],
   },
   { group: "Mobile", items: ["React Native", "Expo"] },
   { group: "AI", items: ["AI SDK", "Model tool calls", "Email and support automation"] },
@@ -195,7 +216,7 @@ export const SKILLS: readonly { group: string; items: readonly string[] }[] = [
   },
   {
     group: "Creative and embedded",
-    items: ["p5.js", "Three.js", "Itch.io games", "C++ and C# (PlatformIO)"],
+    items: ["p5.js", "Three.js", "Itch.io games", "ESP32 and PlatformIO", "FreeRTOS", "IoT"],
   },
   {
     group: "Practice and tools",
@@ -208,6 +229,8 @@ export const SKILLS: readonly { group: string; items: readonly string[] }[] = [
       "Jira and Slack",
       "Cursor",
       "Unit testing",
+      "Agile (Scrum)",
+      "SOLID, MVC and UML",
     ],
   },
 ];
