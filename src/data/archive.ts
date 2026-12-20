@@ -22,7 +22,7 @@ export const ARCHIVE: readonly ArchiveProject[] = [
   },
   {
     title: "Electronic Programme Guide",
-    blurb: "University project building a TV programme guide.",
+    blurb: "Electronic programme guide built at university.",
     repo: "madelinben/programme-guide",
   },
   {
