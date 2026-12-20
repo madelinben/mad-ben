@@ -59,8 +59,18 @@ jobs:
           PREVIEW_BASE: /mad-ben/pr-preview/pr-${{ github.event.pull_request.number }}/
         run: |
           pnpm build
-          # Pages has no SPA fallback: serve index.html for deep links via 404.html.
           [ -f dist/client/index.html ] || cp dist/client/_shell.html dist/client/index.html
+          # Pages only honours a 404.html at the site root, not in this sub-folder, so deep links
+          # (/projects, /about ...) need a real file: copy the SPA shell into one folder per route.
+          for f in src/routes/*.tsx; do
+            n=$(basename "$f" .tsx)
+            case "$n" in __root|index) continue ;; esac
+            mkdir -p "dist/client/$n" && cp dist/client/index.html "dist/client/$n/index.html"
+          done
+          for d in src/routes/*/; do
+            n=$(basename "$d")
+            mkdir -p "dist/client/$n" && cp dist/client/index.html "dist/client/$n/index.html"
+          done
           cp dist/client/index.html dist/client/404.html
 
       - name: Publish or remove preview
