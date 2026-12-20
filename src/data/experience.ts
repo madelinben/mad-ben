@@ -48,7 +48,7 @@ export const ROLES: readonly Role[] = [
     kind: "education",
     title: "BSc (Hons) Software Engineering",
     org: "Liverpool John Moores University",
-    period: "2018 – 2023",
+    period: "Sep 2018 – Jul 2023",
     summary:
       "BCS-accredited Software Engineering degree. Dissertation: an order management system showing the efficiency of big data algorithms.",
     highlights: [
@@ -96,15 +96,17 @@ export const ROLES: readonly Role[] = [
   },
 ];
 
-export const AWARDS: readonly { title: string; org: string; detail: string }[] = [
+export const AWARDS: readonly { title: string; org: string; date: string; detail: string }[] = [
   {
     title: "Shodan, 1st Dan Black Belt",
     org: "UK Seiki Juku Karate Organisation",
+    date: "Jun 2014",
     detail: "Taught students from beginner to advanced, adjusting to their age and skill level.",
   },
   {
     title: "Bronze, Silver and Gold Level",
     org: "The Duke of Edinburgh's Award",
+    date: "Jul 2018",
     detail: "Physical, skill, volunteering, expedition and residential sections at Gold.",
   },
 ];

@@ -108,7 +108,10 @@ function Experience() {
         {AWARDS.map((a) => (
           <li key={a.title}>
             <span className="font-semibold">{a.title}</span>
-            <span className="text-ink/70"> · {a.org}</span>
+            <span className="text-ink/70">
+              {" "}
+              · {a.org} · {a.date}
+            </span>
             <span className="block text-ink/80">{a.detail}</span>
           </li>
         ))}
