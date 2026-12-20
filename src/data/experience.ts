@@ -106,12 +106,33 @@ export const AWARDS: readonly { title: string; org: string; date: string }[] = [
 export const INTERESTS: readonly { title: string; detail: string }[] = [
   {
     title: "Running",
-    detail: "parkrun, Strava and the university Running Society.",
+    detail:
+      "Weekly with CHSTR, a Chester run club, working on pacing. Plus parkrun, Strava and the university Running Society.",
   },
-  { title: "Hiking and the outdoors", detail: "Walks, summits and ticking off lists like the Wainwrights." },
-  { title: "Padel", detail: "Playing it, and scoring it with Padel Scorer." },
+  {
+    title: "Football and padel",
+    detail: "Trying new sports with the run club crowd. I score padel with Padel Scorer.",
+  },
+  { title: "Hiking", detail: "Walks, summits and ticking off lists like the Wainwrights." },
   { title: "Guitar and music", detail: "School lessons started it; Music Studio keeps it going." },
   { title: "Karate", detail: "1st Dan black belt." },
+];
+
+export const STRENGTHS: readonly { title: string; detail: string }[] = [
+  {
+    title: "Positivity",
+    detail: "Upbeat and easy to work with, and good at making new people feel welcome.",
+  },
+  {
+    title: "Communication",
+    detail:
+      "Clear with customers, business owners and developers alike, from retail counters to product and engineering teams.",
+  },
+  {
+    title: "Group work",
+    detail:
+      "Team projects at university, supervising new staff, youth leadership and a weekly run club.",
+  },
 ];
 
 export const SKILLS: readonly { group: string; items: readonly string[] }[] = [

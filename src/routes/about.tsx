@@ -20,9 +20,11 @@ export const Route = createFileRoute("/about")({
           volunteering as a youth leader.
         </p>
         <p>
-          Away from the keyboard I run, hike, play padel and guitar, and hold a karate black belt.
-          That is where the small, free tools on this site come from: sport scoring, running,
-          planning and music, all open to use from the projects page.
+          Away from the keyboard I run weekly with CHSTR, a Chester run club, try football and
+          padel, hike, play guitar and hold a karate black belt. Moving to Chester for work, the
+          club gave me a great group of friends and plenty of new hobbies. It is also where the
+          small, free tools on this site come from: sport scoring, running, planning and music, all
+          open to use from the projects page.
         </p>
         <p>
           Find me on{" "}

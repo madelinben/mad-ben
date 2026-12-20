@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AWARDS, INTERESTS, ROLES, SKILLS } from "~/data/experience";
+import { AWARDS, INTERESTS, ROLES, SKILLS, STRENGTHS } from "~/data/experience";
 
 const KIND_LABEL = { work: "Work", education: "Education", volunteering: "Volunteering" } as const;
 
@@ -58,6 +58,15 @@ function Experience() {
           </div>
         ))}
       </dl>
+      <h2 className="font-display mt-14 text-2xl font-bold">Strengths</h2>
+      <ul className="mt-4 grid gap-4 sm:grid-cols-3">
+        {STRENGTHS.map((t) => (
+          <li key={t.title}>
+            <p className="font-semibold">{t.title}</p>
+            <p className="text-ink/80">{t.detail}</p>
+          </li>
+        ))}
+      </ul>
       <h2 className="font-display mt-14 text-2xl font-bold">Away from the keyboard</h2>
       <ul className="mt-4 grid gap-4 sm:grid-cols-2">
         {INTERESTS.map((i) => (
