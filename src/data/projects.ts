@@ -10,6 +10,8 @@ export type Project = {
   target?: string;
   /** Direct "View" link when it differs from the alias, e.g. a public GitHub Pages site. */
   view?: string;
+  /** Shown in "Try one now" on the home page: quick to open and fun to play with. */
+  featured?: boolean;
   /** Public repos only. Private repos have no Source link (it would 404 for visitors). */
   repo?: string;
 };
@@ -40,6 +42,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     sub: "dart-tracker",
+    featured: true,
     title: "Darts Scorer",
     blurb: "X01 scoring with checkout advice and a live dartboard.",
     category: "games",
@@ -47,6 +50,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     sub: "paddle-tracker",
+    featured: true,
     title: "Padel Scorer",
     blurb: "Keep score for padel matches, sets and tiebreaks.",
     category: "games",
@@ -61,6 +65,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     sub: "quiz-tracker",
+    featured: true,
     title: "Quiz Tracker",
     blurb: "Build and host any quiz or party game.",
     category: "games",
@@ -75,6 +80,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     sub: "gpx-route-art",
+    featured: true,
     title: "GPS Route Art",
     blurb: "Draw a shape, get a runnable GPX on real streets.",
     category: "running",
@@ -82,6 +88,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     sub: "strava-stats",
+    featured: true,
     title: "Strava Stats",
     blurb: "Your own Strava data, visualised. Stays in your browser.",
     category: "running",
@@ -133,6 +140,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     sub: "places-tracker",
+    featured: true,
     title: "Places Tracker",
     blurb: "Map the National Trust, English Heritage, RHS and museum places you have visited.",
     category: "hobbies",
