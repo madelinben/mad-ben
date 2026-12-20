@@ -3,7 +3,7 @@ import type { Project } from "~/data/projects";
 import { track } from "~/lib/analytics";
 
 export function ProjectCard({ p }: { p: Project }) {
-  const href = p.target ?? `https://${p.sub}.mad-ben.dev`;
+  const href = p.view ?? p.target ?? `https://${p.sub}.mad-ben.dev`;
   return (
     <li className="flex flex-col gap-2 rounded-lg border border-ink/20 p-4 transition-colors hover:border-accent">
       <h3 className="font-display text-lg font-semibold">{p.title}</h3>
@@ -14,12 +14,14 @@ export function ProjectCard({ p }: { p: Project }) {
           onClick={() => track("outbound_click", { sub: p.sub, kind: "live" })}
           className="flex min-h-11 items-center gap-1 underline"
         >
-          {p.sub}.mad-ben.dev <ExternalLink size={14} aria-hidden="true" />
-          <span className="sr-only">(opens project)</span>
+          View <span className="sr-only">{p.title}</span>
+          <ExternalLink size={14} aria-hidden="true" />
         </a>
-        <a href={`https://github.com/${p.repo}`} className="flex min-h-11 items-center underline">
-          Source
-        </a>
+        {p.repo && (
+          <a href={`https://github.com/${p.repo}`} className="flex min-h-11 items-center underline">
+            Source <span className="sr-only">for {p.title}</span>
+          </a>
+        )}
       </div>
     </li>
   );

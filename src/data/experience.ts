@@ -59,20 +59,34 @@ export const SKILLS: readonly { group: string; items: readonly string[] }[] = [
       "shadcn/ui",
     ],
   },
+  {
+    group: "Backend and data",
+    items: ["Express.js", "GraphQL", "PHP", "MySQL", "Prisma ORM", "JWT", "Firebase"],
+  },
+  { group: "Mobile", items: ["React Native", "Expo"] },
   { group: "AI", items: ["AI SDK", "Model tool calls", "Email and support automation"] },
   {
-    group: "Platform",
-    items: ["Cloudflare Workers", "AWS SES", "Docker", "Vercel", "Shopify APIs"],
+    group: "Integrations",
+    items: ["Shopify API", "Google Ads", "Spotify API", "AWS SES"],
   },
   {
-    group: "Practice",
+    group: "Platform and delivery",
+    items: ["Cloudflare Workers", "Vercel", "Docker", "GitHub Actions", "GitLab CI", "Bash"],
+  },
+  {
+    group: "Creative and embedded",
+    items: ["p5.js", "Three.js", "Itch.io games", "C++ and C# (PlatformIO)"],
+  },
+  {
+    group: "Practice and tools",
     items: [
       "Core Web Vitals",
       "Accessibility (WCAG 2.2)",
-      "Git and CI",
       "Storybook",
       "Figma",
-      "Jira",
+      "Postman and Swagger",
+      "Jira and Slack",
+      "Cursor",
     ],
   },
 ];
