@@ -27,22 +27,6 @@ body {
   outline-offset: 2px;
 }
 
-/* Generative hero art: slow drift, off when the visitor asks for less motion. */
-@keyframes drift {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.art-ring {
-  transform-origin: center;
-  animation: drift 90s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .art-ring {
-    animation: none;
-  }
-}
-
 /* Experience timeline: entries rise in one by one, off when the visitor asks for less motion. */
 @keyframes rise {
   from {

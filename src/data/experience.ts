@@ -122,6 +122,7 @@ export const INTERESTS: readonly { title: string; detail: string }[] = [
     detail: "Trying new sports with the run club crowd. I score padel with Padel Scorer.",
   },
   { title: "Hiking", detail: "Walks, summits and ticking off lists like the Wainwrights." },
+  { title: "Climbing", detail: "A good excuse to get outside and keep trying new things." },
   { title: "Guitar and music", detail: "School lessons started it; Music Studio keeps it going." },
   { title: "Karate", detail: "1st Dan black belt." },
 ];
