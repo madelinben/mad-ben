@@ -1,4 +1,5 @@
 export type Role = {
+  kind: "work" | "education";
   title: string;
   org: string;
   period: string;
@@ -9,6 +10,7 @@ export type Role = {
 // High-level public descriptions only. No employer internals, customer data or references.
 export const ROLES: readonly Role[] = [
   {
+    kind: "work",
     title: "Software Developer",
     org: "Eden Ecommerce Ltd",
     period: "3 years",
@@ -26,6 +28,7 @@ export const ROLES: readonly Role[] = [
     ],
   },
   {
+    kind: "work",
     title: "Software Developer Intern",
     org: "Booker Flower and Gifts Ltd",
     period: "2020",
@@ -37,6 +40,7 @@ export const ROLES: readonly Role[] = [
     ],
   },
   {
+    kind: "education",
     title: "BSc Software Engineering",
     org: "Liverpool John Moores University",
     period: "Graduate",
