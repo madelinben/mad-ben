@@ -57,6 +57,7 @@ jobs:
         if: steps.mode.outputs.action == 'deploy'
         env:
           PREVIEW_BASE: /mad-ben/pr-preview/pr-${{ github.event.pull_request.number }}/
+          VITE_SERVICE_EMAIL: ${{ secrets.VITE_SERVICE_EMAIL }}
         run: |
           pnpm build
           [ -f dist/client/index.html ] || cp dist/client/_shell.html dist/client/index.html
