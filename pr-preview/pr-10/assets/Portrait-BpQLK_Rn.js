@@ -1,0 +1,1 @@
+import{j as s}from"./index-Dwm9dxFg.js";const n=Object.assign({}),t=Object.values(n)[0];function o({className:e}){return t?s.jsx("img",{src:t,alt:"Ben Madelin",width:320,height:320,decoding:"async",className:`aspect-square w-40 rounded-2xl object-cover sm:w-48 ${e??""}`}):null}export{o as P};
