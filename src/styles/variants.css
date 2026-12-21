@@ -446,3 +446,33 @@ html[data-variant="tb-cli"] .hero-cli {
   color: var(--color-ink);
   text-transform: none;
 }
+
+/* Live site previews (client work): desktop and phone side by side */
+.preview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.preview-devices {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1rem;
+}
+.preview-frame {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--color-ink);
+  background: #fff;
+}
+.preview-phone .preview-frame {
+  border-width: 6px;
+  border-radius: 1.25rem;
+}
+.preview-frame iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  transform-origin: 0 0;
+}

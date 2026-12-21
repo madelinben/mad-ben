@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ExternalLink } from "lucide-react";
 import { ProjectCard } from "~/components/ProjectCard";
+import { SitePreview } from "~/components/SitePreview";
 import { ARCHIVE } from "~/data/archive";
 import { PROJECTS, type ProjectCategory } from "~/data/projects";
 
@@ -32,11 +33,19 @@ function Projects() {
           <h2 id={g.c} className="font-display text-2xl font-bold">
             {LABELS[g.c]}
           </h2>
-          <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {g.items.map((p) => (
-              <ProjectCard key={p.sub} p={p} />
-            ))}
-          </ul>
+          {g.c === "client" ? (
+            <ul className="mt-4 grid gap-6 lg:grid-cols-2">
+              {g.items.map((p) =>
+                p.comingSoon ? <ProjectCard key={p.sub} p={p} /> : <SitePreview key={p.sub} p={p} />,
+              )}
+            </ul>
+          ) : (
+            <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {g.items.map((p) => (
+                <ProjectCard key={p.sub} p={p} />
+              ))}
+            </ul>
+          )}
         </section>
       ))}
       <section aria-labelledby="archive" className="mt-14">

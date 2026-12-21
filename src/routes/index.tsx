@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { HeroPrompt } from "~/components/HeroPrompt";
 import { ProjectCard } from "~/components/ProjectCard";
+import { SitePreview } from "~/components/SitePreview";
 import { INTERESTS, ROLES, STRENGTHS } from "~/data/experience";
 import { PROJECTS } from "~/data/projects";
 
@@ -9,6 +10,8 @@ export const Route = createFileRoute("/")({ component: Home });
 const PLATFORMS = PROJECTS.filter((p) => p.category === "platform");
 const TRY_NOW = PROJECTS.filter((p) => p.featured);
 const CLIENT = PROJECTS.filter((p) => p.category === "client");
+const CLIENT_LIVE = CLIENT.filter((p) => !p.comingSoon);
+const CLIENT_SOON = CLIENT.filter((p) => p.comingSoon);
 const NOW = ROLES[0];
 const STACK = [
   "TypeScript",
@@ -118,9 +121,16 @@ function Home() {
         </h3>
         <p className="mt-1 max-w-prose text-sm text-ink/80">
           Sites for my run club, a Chester coffee trailer and the florist where I did my internship.
+          Each one has its own look. The previews below are the live sites, so scroll and click
+          around.
         </p>
-        <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {CLIENT.map((p) => (
+        <ul className="mt-3 grid gap-6 lg:grid-cols-2">
+          {CLIENT_LIVE.map((p) => (
+            <SitePreview key={p.sub} p={p} />
+          ))}
+        </ul>
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {CLIENT_SOON.map((p) => (
             <ProjectCard key={p.sub} p={p} />
           ))}
         </ul>
