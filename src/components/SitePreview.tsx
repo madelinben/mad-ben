@@ -76,6 +76,7 @@ export function SitePreview({ p }: { p: Project }) {
               width={d.width}
               height={d.height}
             />
+            {d.id === "desktop" && <div className="laptop-base" aria-hidden="true" />}
             <figcaption className="mt-1 text-xs text-ink/70">{d.label}</figcaption>
           </figure>
         ))}
