@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import { INTERESTS, ROLES, STRENGTHS } from "~/data/experience";
 import { PROJECTS } from "~/data/projects";
 
@@ -34,6 +34,12 @@ export function HeroPrompt() {
     line("out", "Type help, or tap a command below."),
   ]);
   const [value, setValue] = useState("");
+  const screen = useRef<HTMLDivElement>(null);
+  // Keep the newest output in view.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: scroll whenever lines change
+  useEffect(() => {
+    screen.current?.scrollTo({ top: screen.current.scrollHeight });
+  }, [lines]);
 
   const run = (raw: string) => {
     const input = raw.trim().toLowerCase();
@@ -43,7 +49,7 @@ export function HeroPrompt() {
     if (cmd === "clear") return setLines([]);
     if (cmd === "help") return say(HELP);
     if (cmd === "ls") {
-      return say(PROJECTS.map((p) => `${p.sub.padEnd(22)}${p.title}`).join("\n"));
+      return say(PROJECTS.map((p) => `${`${p.sub} `.padEnd(29)}${p.title}`).join("\n"));
     }
     if (cmd === "whoami") {
       const now = ROLES[0];
@@ -78,7 +84,7 @@ export function HeroPrompt() {
 
   return (
     <div className="hero-cli mt-6">
-      <div className="cli-screen" role="log" aria-live="polite" aria-label="Command output">
+      <div ref={screen} className="cli-screen" role="log" aria-live="polite" aria-label="Command output">
         {lines.map((l) => (
           <pre key={l.id} className={l.kind === "in" ? "cli-in" : "cli-out"}>
             {l.kind === "in" ? `$ ${l.text}` : l.text}
