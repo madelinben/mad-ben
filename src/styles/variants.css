@@ -452,6 +452,7 @@ html[data-variant="tb-cli"] .hero-cli {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  padding: 1rem;
 }
 .preview-devices {
   display: grid;

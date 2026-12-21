@@ -33,3 +33,9 @@ One change per variant, so each answers one question.
 
 Next candidates: IDE-style file-tree sidebar nav, ASCII-art name banner, a sound/haptic toggle,
 project cards as `ls -l` rows, a "boot sequence" intro (must skip on reduced motion).
+
+## Showcase: live previews of client sites
+
+Client sites (CHSTR, Éire Coffee) show as live, scrollable desktop and phone iframes side by side,
+to show range across very different brands. Lazy-loaded; CSP `frame-src` allows only
+`https://madelinben.github.io`.
