@@ -23,7 +23,7 @@ export const ROLES: readonly Role[] = [
       "C360: a website and mobile application for digital ebook content, built with Next.js and React Native alongside the frontend team.",
       "Backend systems for product, order, stock and warehouse data: new features, package updates, faster server and database queries, and working through error logs.",
       "Server resilience: Ansible configuration roles and unit testing to improve stability.",
-      "Designed and built the Shopify integration that syncs product data and order fulfilment to multiple Shopify stores and on to further marketplaces, with batching, bulk operations and scheduled jobs.",
+      "Led the planning, implementation and delivery of the Shopify integration that syncs product data and order fulfilment to multiple Shopify stores and on to further marketplaces, with batching, bulk operations and scheduled jobs.",
       "Wired new frontend features to new or updated Next.js and PHP API endpoints.",
       "Collaborated on the internal hub dashboard for customer user data CRUD.",
       "Executed and deployed regular upgrades to servers and projects.",
