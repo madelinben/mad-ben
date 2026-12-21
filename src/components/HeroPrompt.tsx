@@ -84,7 +84,13 @@ export function HeroPrompt() {
 
   return (
     <div className="hero-cli mt-6">
-      <div ref={screen} className="cli-screen" role="log" aria-live="polite" aria-label="Command output">
+      <div
+        ref={screen}
+        className="cli-screen"
+        role="log"
+        aria-live="polite"
+        aria-label="Command output"
+      >
         {lines.map((l) => (
           <pre key={l.id} className={l.kind === "in" ? "cli-in" : "cli-out"}>
             {l.kind === "in" ? `$ ${l.text}` : l.text}
