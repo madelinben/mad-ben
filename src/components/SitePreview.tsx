@@ -57,7 +57,10 @@ export function SitePreview({ p }: { p: Project }) {
             <ExternalLink size={14} aria-hidden="true" />
           </a>
           {p.repo && (
-            <a href={`https://github.com/${p.repo}`} className="flex min-h-11 items-center underline">
+            <a
+              href={`https://github.com/${p.repo}`}
+              className="flex min-h-11 items-center underline"
+            >
               Source <span className="sr-only">for {p.title}</span>
             </a>
           )}

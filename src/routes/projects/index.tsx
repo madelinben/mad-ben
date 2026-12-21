@@ -27,7 +27,9 @@ function Projects() {
   return (
     <>
       <h1 className="font-display text-4xl font-bold">Projects</h1>
-      <p className="mt-2 text-ink/80">Each opens its live site. Source is linked where the code is public.</p>
+      <p className="mt-2 text-ink/80">
+        Each opens its live site. Source is linked where the code is public.
+      </p>
       {groups.map((g) => (
         <section key={g.c} aria-labelledby={g.c} className="mt-10">
           <h2 id={g.c} className="font-display text-2xl font-bold">
@@ -36,7 +38,11 @@ function Projects() {
           {g.c === "client" ? (
             <ul className="mt-4 grid gap-6 lg:grid-cols-2">
               {g.items.map((p) =>
-                p.comingSoon ? <ProjectCard key={p.sub} p={p} /> : <SitePreview key={p.sub} p={p} />,
+                p.comingSoon ? (
+                  <ProjectCard key={p.sub} p={p} />
+                ) : (
+                  <SitePreview key={p.sub} p={p} />
+                ),
               )}
             </ul>
           ) : (
