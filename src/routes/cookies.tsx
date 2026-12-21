@@ -11,6 +11,12 @@ export const Route = createFileRoute("/cookies")({
           choice.
         </p>
         <p>
+          The site is testing a few designs. If you choose one, or accept analytics and are shown
+          one at random, its name is kept in your browser (<code>design-variant</code>) so it stays
+          the same between pages. It holds no personal data and is never sent anywhere on its own;
+          with analytics accepted, events note which design was shown.
+        </p>
+        <p>
           Analytics cookies (Google Analytics) are only set if you press Accept. Reject is the
           default.
         </p>

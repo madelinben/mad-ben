@@ -9,7 +9,8 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-variant]),
+  html[data-variant="editorial"] {
     --color-paper: #14110d;
     --color-ink: #f2ece1;
     --color-accent: #ff8a65;
@@ -42,3 +43,5 @@ body {
     animation: none;
   }
 }
+
+@import "./variants.css";

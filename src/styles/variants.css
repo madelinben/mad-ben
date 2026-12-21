@@ -1,0 +1,538 @@
+/*
+  Design variants for split testing (see lib/variants.ts).
+  Each variant overrides the theme tokens on html[data-variant], so every Tailwind colour and
+  font utility follows it, then restyles the home tiles, cards and buttons.
+  Motion only runs when the visitor has not asked for reduced motion.
+*/
+
+/* ---------- Shared home layout (Editorial, the control) ---------- */
+.home {
+  display: grid;
+  gap: 3.5rem 2rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 768px) {
+  .home {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .home > * {
+    grid-column: 1 / -1;
+  }
+  .home > .tile-hero {
+    grid-column: span 4;
+  }
+  .home > .tile-glance {
+    grid-column: span 2;
+    align-self: start;
+  }
+}
+.tile {
+  position: relative;
+}
+.tile-hero {
+  padding-block: 3rem 0;
+}
+.tile-glance {
+  border: 1px solid color-mix(in oklab, var(--color-ink) 20%, transparent);
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+}
+@media (min-width: 768px) {
+  .tile-glance {
+    margin-top: 3rem;
+  }
+}
+.tile-tools {
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--color-ink) 5%, transparent);
+  padding: 1.5rem;
+}
+@media (min-width: 640px) {
+  .tile-tools {
+    padding: 2rem;
+  }
+}
+.tile-talk {
+  border-top: 1px solid color-mix(in oklab, var(--color-ink) 20%, transparent);
+  padding-top: 2.5rem;
+}
+.ticker {
+  display: none;
+}
+
+/* Scroll reveal, where the browser supports scroll-driven animation. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .home > .tile,
+    .card {
+      animation: var(--reveal, reveal-up) linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+}
+
+/* ---------- 2. Bento: dark modular tiles with a pointer spotlight ---------- */
+html[data-variant="bento"] {
+  color-scheme: dark;
+  --color-paper: #0b0d12;
+  --color-ink: #e8eaf0;
+  --color-accent: #7cc4ff;
+  --font-display: "SF Pro Display", "Segoe UI Variable Display", system-ui, sans-serif;
+  --tile: #12151c;
+  --reveal: bento-in;
+}
+@keyframes bento-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+html[data-variant="bento"] .font-display {
+  letter-spacing: -0.03em;
+}
+html[data-variant="bento"] .home {
+  gap: 1rem;
+}
+@media (min-width: 1024px) {
+  html[data-variant="bento"] .home > .tile-work,
+  html[data-variant="bento"] .home > .tile-beyond {
+    grid-column: span 3;
+  }
+}
+html[data-variant="bento"] .tile,
+html[data-variant="bento"] .card {
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(
+      320px circle at var(--mx, -999px) var(--my, -999px),
+      rgb(124 196 255 / 0.14),
+      transparent 70%
+    ),
+    var(--tile);
+  padding: 1.75rem;
+  margin: 0;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+html[data-variant="bento"] .card {
+  border-radius: 1rem;
+  padding: 1.25rem;
+  background:
+    radial-gradient(
+      220px circle at var(--mx, -999px) var(--my, -999px),
+      rgb(124 196 255 / 0.18),
+      transparent 70%
+    ),
+    #181c25;
+}
+html[data-variant="bento"] .tile-hero {
+  padding: 2.5rem;
+}
+html[data-variant="bento"] .tile:hover,
+html[data-variant="bento"] .card:hover {
+  border-color: rgb(124 196 255 / 0.4);
+}
+html[data-variant="bento"] .btn {
+  border-radius: 999px;
+}
+html[data-variant="bento"] .hero-title {
+  background: linear-gradient(90deg, #fff, #7cc4ff);
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- 3. Neo-brutalist: thick borders, hard shadows, colour blocks ---------- */
+html[data-variant="brutalist"] {
+  --color-paper: #fffbe6;
+  --color-ink: #111111;
+  --color-accent: #a82600;
+  --font-display: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --hard: 6px 6px 0 var(--color-ink);
+  --reveal: brute-in;
+}
+@keyframes brute-in {
+  from {
+    opacity: 0;
+    transform: translate(-40px, 0) rotate(-1.5deg);
+  }
+}
+html[data-variant="brutalist"] h1,
+html[data-variant="brutalist"] h2 {
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+html[data-variant="brutalist"] .site-header {
+  border-bottom: 3px solid var(--color-ink);
+}
+html[data-variant="brutalist"] .home {
+  gap: 1.5rem;
+}
+@media (min-width: 1024px) {
+  html[data-variant="brutalist"] .home > .tile-work {
+    grid-column: span 4;
+  }
+  html[data-variant="brutalist"] .home > .tile-beyond {
+    grid-column: span 2;
+  }
+}
+html[data-variant="brutalist"] .tile,
+html[data-variant="brutalist"] .card {
+  border: 3px solid var(--color-ink);
+  border-radius: 0;
+  box-shadow: var(--hard);
+  padding: 1.75rem;
+  margin: 0;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+html[data-variant="brutalist"] .card {
+  background: var(--color-paper);
+  box-shadow: 4px 4px 0 var(--color-ink);
+  padding: 1rem;
+}
+html[data-variant="brutalist"] .card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 var(--color-ink);
+}
+html[data-variant="brutalist"] .tile-hero {
+  background: #ffd23f;
+}
+html[data-variant="brutalist"] .tile-glance {
+  background: #ff8fab;
+}
+html[data-variant="brutalist"] .tile-tools {
+  background: #7ae0ff;
+}
+html[data-variant="brutalist"] .tile-work {
+  background: #b8f2a0;
+}
+html[data-variant="brutalist"] .tile-talk {
+  --color-ink: #fffbe6;
+  --color-paper: #111111;
+  --color-accent: #ffd23f;
+  background: #111111;
+  color: #fffbe6;
+  box-shadow: 6px 6px 0 #a82600;
+}
+html[data-variant="brutalist"] .btn {
+  border: 3px solid var(--color-ink);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--color-ink);
+  text-transform: uppercase;
+  font-weight: 800;
+}
+html[data-variant="brutalist"] .btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--color-ink);
+}
+html[data-variant="brutalist"] .chip {
+  border: 2px solid var(--color-ink);
+  border-radius: 0;
+  background: var(--color-paper);
+  font-weight: 700;
+}
+html[data-variant="brutalist"] .ticker {
+  display: block;
+  overflow: hidden;
+  border-block: 3px solid var(--color-ink);
+  background: var(--color-ink);
+  color: #ffd23f;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ticker-track {
+  display: inline-flex;
+  gap: 2.5rem;
+  padding: 0.6rem 0;
+}
+.ticker-track span::after {
+  content: "★";
+  margin-left: 2.5rem;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-variant="brutalist"] .ticker-track {
+    animation: ticker 28s linear infinite;
+  }
+}
+
+/* ---------- 4. Terminal: monospace CLI, typed headline, window chrome ---------- */
+html[data-variant="terminal"] {
+  color-scheme: dark;
+  --color-paper: #0a0e0a;
+  --color-ink: #c9f7c0;
+  --color-accent: #6dff7a;
+  --font-display: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --font-sans: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --reveal: crt-in;
+}
+@keyframes crt-in {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.6;
+  }
+  45% {
+    opacity: 0.2;
+  }
+}
+html[data-variant="terminal"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.18) 2px 3px);
+}
+html[data-variant="terminal"] .site-logo::before {
+  content: "~/";
+  color: var(--color-accent);
+}
+html[data-variant="terminal"] .home {
+  gap: 1.5rem;
+}
+html[data-variant="terminal"] .tile,
+html[data-variant="terminal"] .card {
+  border: 1px solid color-mix(in oklab, var(--color-accent) 45%, transparent);
+  border-radius: 0.25rem;
+  background: #0d130d;
+  margin: 0;
+}
+html[data-variant="terminal"] .tile {
+  padding: 3rem 1.5rem 1.5rem;
+}
+html[data-variant="terminal"] .tile::before {
+  content: "● ● ●   " attr(data-label);
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-accent) 45%, transparent);
+  background: #142014;
+  color: color-mix(in oklab, var(--color-ink) 75%, transparent);
+  font-size: 0.75rem;
+}
+html[data-variant="terminal"] .eyebrow::before {
+  content: "$ ";
+}
+html[data-variant="terminal"] .tile h2::before {
+  content: "## ";
+  color: var(--color-accent);
+}
+html[data-variant="terminal"] .hero-title {
+  font-size: clamp(2rem, 8vw, 3rem);
+}
+html[data-variant="terminal"] .hero-title::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.15em;
+  vertical-align: -0.1em;
+  background: var(--color-accent);
+}
+@keyframes type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-variant="terminal"] .hero-title {
+    width: fit-content;
+    animation: type 1.4s steps(14) 0.2s both;
+  }
+  html[data-variant="terminal"] .hero-title::after {
+    animation: blink 1s steps(1) infinite;
+  }
+}
+html[data-variant="terminal"] .btn {
+  border-radius: 0;
+}
+html[data-variant="terminal"] .btn::before {
+  content: "[";
+}
+html[data-variant="terminal"] .btn::after {
+  content: "]";
+}
+html[data-variant="terminal"] .chip {
+  border-radius: 0;
+}
+
+/* ---------- 5. Aurora: floating glass over slow-moving colour light ---------- */
+html[data-variant="aurora"] {
+  color-scheme: dark;
+  --color-paper: #0a0a18;
+  --color-ink: #f1f0ff;
+  --color-accent: #c4b5fd;
+  --font-display: "SF Pro Display", "Segoe UI Variable Display", system-ui, sans-serif;
+  --reveal: aurora-in;
+}
+@keyframes aurora-in {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(16px);
+  }
+}
+html[data-variant="aurora"] body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 20% 25%, rgb(109 40 217 / 0.6), transparent 70%),
+    radial-gradient(35% 30% at 80% 20%, rgb(14 165 233 / 0.45), transparent 70%),
+    radial-gradient(45% 40% at 60% 80%, rgb(219 39 119 / 0.45), transparent 70%);
+  filter: blur(40px);
+}
+@keyframes aurora-drift {
+  to {
+    transform: translate3d(6%, -4%, 0) rotate(8deg) scale(1.1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-variant="aurora"] body::before {
+    animation: aurora-drift 22s ease-in-out infinite alternate;
+  }
+}
+html[data-variant="aurora"] .hero-title {
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  background: linear-gradient(90deg, #f1f0ff, #c4b5fd 50%, #7dd3fc);
+  background-clip: text;
+  color: transparent;
+}
+html[data-variant="aurora"] .home {
+  gap: 1.25rem;
+}
+html[data-variant="aurora"] .tile,
+html[data-variant="aurora"] .card {
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 1.75rem;
+  background:
+    radial-gradient(
+      300px circle at var(--mx, -999px) var(--my, -999px),
+      rgb(255 255 255 / 0.08),
+      transparent 70%
+    ),
+    rgb(10 10 24 / 0.5);
+  backdrop-filter: blur(16px);
+  padding: 1.75rem;
+  margin: 0;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.35);
+}
+html[data-variant="aurora"] .card {
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  box-shadow: none;
+}
+@media (min-width: 1024px) {
+  html[data-variant="aurora"] .home > .tile-work,
+  html[data-variant="aurora"] .home > .tile-beyond {
+    grid-column: span 3;
+  }
+}
+html[data-variant="aurora"] .btn {
+  border-radius: 999px;
+  border-color: rgb(255 255 255 / 0.3);
+}
+html[data-variant="aurora"] .btn-primary {
+  background: linear-gradient(90deg, #c4b5fd, #7dd3fc);
+  color: #0a0a18;
+}
+
+/* ---------- Switcher overlay (preview only): neutral so it never reads as part of a design ---------- */
+.variant-switcher {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  max-width: calc(100vw - 2rem);
+  color: #fff;
+  font: 500 0.875rem/1.3 system-ui, sans-serif;
+}
+.variant-bar,
+.variant-panel {
+  border: 1px solid rgb(255 255 255 / 0.2);
+  background: #16161d;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.35);
+}
+.variant-bar {
+  display: flex;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.variant-bar button {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.variant-bar button:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.variant-name {
+  padding-inline: 0.75rem;
+  border-inline: 1px solid rgb(255 255 255 / 0.2);
+}
+.variant-panel {
+  margin-bottom: 0.5rem;
+  width: min(22rem, calc(100vw - 2rem));
+  border-radius: 1rem;
+  padding: 0.75rem;
+}
+.variant-panel legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+.variant-option {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  border-radius: 0.6rem;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+.variant-option:hover,
+.variant-option:has(input:checked) {
+  background: rgb(255 255 255 / 0.1);
+}
+.variant-option input {
+  margin-top: 0.2rem;
+  accent-color: #7cc4ff;
+}
+.variant-option small {
+  display: block;
+  color: #c8c8d4;
+  font-weight: 400;
+}
+.variant-switcher :focus-visible {
+  outline: 3px solid #7cc4ff;
+  outline-offset: -3px;
+}

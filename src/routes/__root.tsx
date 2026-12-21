@@ -1,6 +1,9 @@
 import { createRootRoute, HeadContent, Link, Outlet, Scripts } from "@tanstack/react-router";
 import { CookieConsent } from "~/components/CookieConsent";
+import { PointerGlow } from "~/components/PointerGlow";
 import { Shell } from "~/components/Shell";
+import { VariantSwitcher } from "~/components/VariantSwitcher";
+import { bootScript, SHOW_SWITCHER } from "~/lib/variants";
 import "~/styles/app.css";
 
 const SITE = "https://mad-ben.dev";
@@ -22,6 +25,8 @@ export const Route = createRootRoute({
       { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.svg`, type: "image/svg+xml" },
     ],
     scripts: [
+      // Design variant before first paint (split test), see lib/variants.ts.
+      { children: bootScript() },
       // Consent Mode v2: denied by default, before any analytics script can load.
       {
         children:
@@ -55,7 +60,7 @@ export const Route = createRootRoute({
     </>
   ),
   component: () => (
-    <html lang="en-GB">
+    <html lang="en-GB" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -64,6 +69,8 @@ export const Route = createRootRoute({
           <Outlet />
         </Shell>
         <CookieConsent />
+        <PointerGlow />
+        {SHOW_SWITCHER && <VariantSwitcher />}
         <Scripts />
       </body>
     </html>
