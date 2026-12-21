@@ -39,3 +39,22 @@ project cards as `ls -l` rows, a "boot sequence" intro (must skip on reduced mot
 Client sites (CHSTR, Éire Coffee) show as live, scrollable desktop and phone iframes side by side,
 to show range across very different brands. Lazy-loaded; CSP `frame-src` allows only
 `https://madelinben.github.io`.
+
+## Round 2 result (Dec 2026)
+
+**Winner: `tb-blocks` Terminal brutal colour (owner preference).** It is now the site design (base CSS, no
+variant attribute). The Command line prompt from `tb-cli` was kept and is part of the hero for everyone.
+Light, dark and system themes were added (`lib/theme.ts`, header toggle): colour tiles stay light islands in both;
+the page, frames and shadows flip.
+
+## Round 3 candidates (not built yet)
+
+Each changes one thing against the winner:
+
+| Idea | Question | Measure |
+| --- | --- | --- |
+| Prompt-first hero | Is the terminal the hero, with buttons secondary? | prompt commands run, tool opens |
+| Projects as `ls -l` rows | Dense table rows or cards for the tools? | project clicks |
+| IDE file-tree sidebar nav | Does a file-tree nav beat the top bar? | pages per visit |
+| Boot sequence intro | Does a 1s boot log (skipped on reduced motion) add delight or friction? | bounce rate |
+| Hero headline copy | "Hi, I am Ben." or a role-led line ("I build tools people use")? | scroll to tools |

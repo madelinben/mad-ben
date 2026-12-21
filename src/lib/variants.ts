@@ -1,36 +1,16 @@
 /** Design variants for split testing. CSS lives in styles/variants.css, keyed on html[data-variant]. */
 export const VARIANTS = [
   {
-    id: "editorial",
-    name: "Editorial (control)",
-    blurb: "Warm paper and serif headings. The original site, kept to compare against.",
-  },
-  {
-    id: "tb-light",
-    name: "Terminal brutal",
-    blurb: "Round 1 winners combined: mono type, hard borders and shadows, window bars.",
-  },
-  {
-    id: "tb-dark",
-    name: "Terminal brutal dark",
-    blurb: "Same structure on black with lime. Tests light against dark.",
-  },
-  {
-    id: "tb-blocks",
+    id: "terminal-colour",
     name: "Terminal brutal colour",
-    blurb: "Light hybrid with loud colour-block tiles. Tests one accent against many.",
-  },
-  {
-    id: "tb-cli",
-    name: "Command line",
-    blurb: "Dark hybrid with a working prompt in the hero. Tests an interactive hero.",
+    blurb: "Round 2 winner, now the site design. Add round 3 challengers here.",
   },
 ] as const;
 
 export type VariantId = (typeof VARIANTS)[number]["id"];
 
 export const VARIANT_KEY = "design-variant";
-export const DEFAULT_VARIANT: VariantId = "editorial";
+export const DEFAULT_VARIANT: VariantId = "terminal-colour";
 export const SHOW_SWITCHER = import.meta.env.VITE_PREVIEW === "1";
 
 const IDS: readonly string[] = VARIANTS.map((v) => v.id);

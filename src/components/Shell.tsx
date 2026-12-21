@@ -1,5 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { type ReactNode, useEffect } from "react";
+import { ThemeToggle } from "~/components/ThemeToggle";
 import { track } from "~/lib/analytics";
 
 const NAV = [
@@ -20,11 +21,11 @@ export function Shell({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      <header className="site-header mx-auto flex max-w-5xl items-center justify-between px-4 py-5">
+      <header className="site-header mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-5">
         <Link to="/" className="site-logo font-display text-xl font-bold tracking-tight">
           mad-ben<span className="text-accent">.dev</span>
         </Link>
-        <nav aria-label="Main" className="flex gap-1">
+        <nav aria-label="Main" className="flex flex-wrap items-center gap-1">
           {NAV.map((n) => (
             <Link
               key={n.to}
@@ -34,6 +35,7 @@ export function Shell({ children }: { children: ReactNode }) {
               {n.label}
             </Link>
           ))}
+          <ThemeToggle />
         </nav>
       </header>
       <main id="main" className="mx-auto max-w-5xl px-4 pb-24">

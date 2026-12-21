@@ -2,7 +2,8 @@ import { createRootRoute, HeadContent, Link, Outlet, Scripts } from "@tanstack/r
 import { CookieConsent } from "~/components/CookieConsent";
 import { Shell } from "~/components/Shell";
 import { VariantSwitcher } from "~/components/VariantSwitcher";
-import { bootScript, SHOW_SWITCHER } from "~/lib/variants";
+import { THEME_BOOT } from "~/lib/theme";
+import { bootScript, SHOW_SWITCHER, VARIANTS } from "~/lib/variants";
 import "~/styles/app.css";
 
 const SITE = "https://mad-ben.dev";
@@ -26,6 +27,8 @@ export const Route = createRootRoute({
     scripts: [
       // Design variant before first paint (split test), see lib/variants.ts.
       { children: bootScript() },
+      // Light / Dark / System before first paint, see lib/theme.ts.
+      { children: THEME_BOOT },
       // Consent Mode v2: denied by default, before any analytics script can load.
       {
         children:
@@ -68,7 +71,7 @@ export const Route = createRootRoute({
           <Outlet />
         </Shell>
         <CookieConsent />
-        {SHOW_SWITCHER && <VariantSwitcher />}
+        {SHOW_SWITCHER && VARIANTS.length > 1 && <VariantSwitcher />}
         <Scripts />
       </body>
     </html>

@@ -1,14 +1,15 @@
 /*
-  Design variants for split testing (see lib/variants.ts).
-  Each variant overrides the theme tokens on html[data-variant], so every Tailwind colour and
-  font utility follows it, then restyles the home tiles, cards and buttons.
+  Site design: "Terminal brutal colour", the round 2 winner (docs/design/split-tests.md).
+  Mono type, hard 3px frames with offset shadows, terminal title bars, typed headline, stack ticker,
+  and loud colour-block tiles that stay light in both themes. Theme tokens: app.css (light / dark).
+  Split-test variants, when a round is running, override this on html[data-variant].
   Motion only runs when the visitor has not asked for reduced motion.
 */
 
-/* ---------- Shared home layout (Editorial, the control) ---------- */
+/* ---------- Home layout ---------- */
 .home {
   display: grid;
-  gap: 3.5rem 2rem;
+  gap: 1.5rem;
   grid-template-columns: minmax(0, 1fr);
 }
 @media (min-width: 768px) {
@@ -26,147 +27,88 @@
     align-self: start;
   }
 }
-.tile {
-  position: relative;
-}
-.tile-hero {
-  padding-block: 3rem 0;
-}
-.tile-glance {
-  border: 1px solid color-mix(in oklab, var(--color-ink) 20%, transparent);
-  border-radius: 0.5rem;
-  padding: 1.25rem;
-}
-@media (min-width: 768px) {
-  .tile-glance {
-    margin-top: 3rem;
+@media (min-width: 1024px) {
+  .home > .tile-work {
+    grid-column: span 4;
   }
-}
-.tile-tools {
-  border-radius: 0.75rem;
-  background: color-mix(in oklab, var(--color-ink) 5%, transparent);
-  padding: 1.5rem;
-}
-@media (min-width: 640px) {
-  .tile-tools {
-    padding: 2rem;
-  }
-}
-.tile-talk {
-  border-top: 1px solid color-mix(in oklab, var(--color-ink) 20%, transparent);
-  padding-top: 2.5rem;
-}
-.ticker {
-  display: none;
-}
-
-/* Scroll reveal, where the browser supports scroll-driven animation. */
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .home > .tile,
-    .card {
-      animation: var(--reveal, reveal-up) linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 25%;
-    }
+  .home > .tile-beyond {
+    grid-column: span 2;
   }
 }
 
-/* ---------- Round 2: Terminal × Brutalist hybrids (round 1 winners combined) ----------
-   tb-light  : the hybrid. Cream paper, mono type, 3px borders, hard shadows, window title bars.
-   tb-dark   : same structure, dark with lime. Tests: light vs dark.
-   tb-blocks : tb-light with colour-block tiles. Tests: single accent vs loud colour.
-   tb-cli    : tb-dark with a working command prompt in the hero. Tests: interactive hero.
-*/
-html[data-variant^="tb-"] {
-  --font-display: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-  --font-sans: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-  --color-paper: #f4f1e8;
-  --color-ink: #111111;
-  --color-accent: #0b6b2c;
-  --fill: #c6f432;
-  --bar: #111111;
-  --bar-ink: #f4f1e8;
-  --shadow: #111111;
-  --reveal: brute-in;
-}
-html[data-variant="tb-dark"],
-html[data-variant="tb-cli"] {
-  color-scheme: dark;
-  --color-paper: #0e0e0e;
-  --color-ink: #f4f1e8;
-  --color-accent: #c6f432;
-  --bar: #c6f432;
-  --bar-ink: #0e0e0e;
-  --shadow: #c6f432;
-}
-html[data-variant="tb-blocks"] {
-  --color-accent: #a82600;
-}
-@keyframes brute-in {
-  from {
-    opacity: 0;
-    transform: translate(-32px, 0) rotate(-1deg);
-  }
-}
-
-/* Type */
-html[data-variant^="tb-"] h1,
-html[data-variant^="tb-"] h2 {
+/* ---------- Type ---------- */
+h1,
+h2 {
   text-transform: uppercase;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
-html[data-variant^="tb-"] .site-logo::before {
+.site-logo::before {
   content: "~/" / "";
   color: var(--color-accent);
 }
-html[data-variant^="tb-"] .eyebrow::before {
+.eyebrow::before {
   content: "$ " / "";
 }
-html[data-variant^="tb-"] .tile h2::before {
+.tile h2::before {
   content: "## " / "";
   color: var(--color-accent);
 }
 
-/* Tiles as hard-edged terminal windows */
-html[data-variant^="tb-"] .home {
-  gap: 1.5rem;
-}
-@media (min-width: 1024px) {
-  html[data-variant^="tb-"] .home > .tile-work {
-    grid-column: span 4;
-  }
-  html[data-variant^="tb-"] .home > .tile-beyond {
-    grid-column: span 2;
-  }
-}
-html[data-variant^="tb-"] .tile {
-  border: 3px solid var(--color-ink);
-  border-radius: 0;
+/* ---------- Tiles: light colour blocks framed like terminal windows ---------- */
+.tile {
+  position: relative;
+  /* Tiles keep dark text in both themes; the frame follows the page. */
+  --color-ink: #111111;
+  --color-paper: #f4f1e8;
+  --color-accent: #a82600;
+  --shadow: #111111;
+  border: 3px solid var(--frame);
   background: var(--color-paper);
-  box-shadow: 6px 6px 0 var(--shadow);
+  color: var(--color-ink);
+  box-shadow: 6px 6px 0 var(--frame);
   padding: 3.25rem 1.5rem 1.5rem;
-  margin: 0;
 }
-html[data-variant^="tb-"] .tile::before {
+.tile::before {
   content: "■ ■ ■  " attr(data-label) / "";
   position: absolute;
   inset: 0 0 auto;
   padding: 0.35rem 0.75rem;
-  background: var(--bar);
-  color: var(--bar-ink);
+  background: #111111;
+  color: #f4f1e8;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.05em;
 }
-html[data-variant^="tb-"] .card {
+.tile-hero {
+  background: #ffd23f;
+}
+.tile-glance {
+  background: #ff8fab;
+}
+.tile-tools {
+  background: #7ae0ff;
+}
+.tile-work {
+  background: #b8f2a0;
+}
+.tile-talk {
+  --color-ink: #f4f1e8;
+  --color-paper: #111111;
+  --color-accent: #c6f432;
+  --shadow: #a82600;
+  background: #111111;
+}
+html[data-theme="dark"] .tile-talk {
+  --color-ink: #111111;
+  --color-paper: #f4f1e8;
+  --color-accent: #a82600;
+  --shadow: #111111;
+  background: #c6f432;
+}
+
+/* ---------- Cards, buttons, chips ---------- */
+.card {
   border: 2px solid var(--color-ink);
   border-radius: 0;
   background: var(--color-paper);
@@ -175,11 +117,11 @@ html[data-variant^="tb-"] .card {
     transform 0.12s,
     box-shadow 0.12s;
 }
-html[data-variant^="tb-"] .card:hover {
+.card:hover {
   transform: translate(-3px, -3px);
   box-shadow: 7px 7px 0 var(--shadow);
 }
-html[data-variant^="tb-"] .btn {
+.btn {
   border: 3px solid var(--color-ink);
   border-radius: 0;
   box-shadow: 3px 3px 0 var(--shadow);
@@ -189,31 +131,31 @@ html[data-variant^="tb-"] .btn {
     transform 0.12s,
     box-shadow 0.12s;
 }
-html[data-variant^="tb-"] .btn:hover {
+.btn:hover {
   transform: translate(-2px, -2px);
   box-shadow: 5px 5px 0 var(--shadow);
 }
-html[data-variant^="tb-"] .btn-primary {
+.btn-primary {
   background: var(--fill);
   color: #111111;
 }
-html[data-variant^="tb-"] .btn::before {
+.btn::before {
   content: "[" / "";
 }
-html[data-variant^="tb-"] .btn::after {
+.btn::after {
   content: "]" / "";
 }
-html[data-variant^="tb-"] .chip {
+.chip {
   border: 2px solid var(--color-ink);
   border-radius: 0;
   font-weight: 700;
 }
 
-/* Typed headline with a block caret */
-html[data-variant^="tb-"] .hero-title {
+/* ---------- Typed headline with a block caret ---------- */
+.hero-title {
   font-size: clamp(2rem, 8vw, 3.25rem);
 }
-html[data-variant^="tb-"] .hero-title::after {
+.hero-title::after {
   content: "";
   display: inline-block;
   width: 0.55em;
@@ -233,20 +175,19 @@ html[data-variant^="tb-"] .hero-title::after {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-variant^="tb-"] .hero-title {
+  .hero-title {
     width: fit-content;
     animation: type 1.4s steps(14) 0.2s both;
   }
-  html[data-variant^="tb-"] .hero-title::after {
+  .hero-title::after {
     animation: blink 1s steps(1) infinite;
   }
 }
 
-/* Ticker band */
-html[data-variant^="tb-"] .ticker {
-  display: block;
+/* ---------- Ticker band ---------- */
+.ticker {
   overflow: hidden;
-  border: 3px solid var(--color-ink);
+  border: 3px solid var(--frame);
   background: #111111;
   color: #c6f432;
   font-weight: 700;
@@ -267,15 +208,30 @@ html[data-variant^="tb-"] .ticker {
     transform: translateX(-50%);
   }
 }
+
+/* ---------- Motion: scroll reveal and ticker ---------- */
+@keyframes brute-in {
+  from {
+    opacity: 0;
+    transform: translate(-32px, 0) rotate(-1deg);
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
-  html[data-variant^="tb-"] .ticker-track {
+  .ticker-track {
     animation: ticker 28s linear infinite;
+  }
+  @supports (animation-timeline: view()) {
+    .home > .tile,
+    .card {
+      animation: brute-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
   }
 }
 
-/* Faint scanlines on the dark ones */
-html[data-variant="tb-dark"] body::after,
-html[data-variant="tb-cli"] body::after {
+/* Faint scanlines in the dark theme */
+html[data-theme="dark"] body::after {
   content: "";
   position: fixed;
   inset: 0;
@@ -283,32 +239,10 @@ html[data-variant="tb-cli"] body::after {
   background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.2) 2px 3px);
 }
 
-/* tb-blocks: loud colour tiles, black contact tile */
-html[data-variant="tb-blocks"] .tile-hero {
-  background: #ffd23f;
-}
-html[data-variant="tb-blocks"] .tile-glance {
-  background: #ff8fab;
-}
-html[data-variant="tb-blocks"] .tile-tools {
-  background: #7ae0ff;
-}
-html[data-variant="tb-blocks"] .tile-work {
-  background: #b8f2a0;
-}
-html[data-variant="tb-blocks"] .tile-talk {
-  --color-ink: #f4f1e8;
-  --color-paper: #111111;
-  --color-accent: #c6f432;
-  --shadow: #a82600;
-}
-
-/* tb-cli: the command prompt only shows here */
-.hero-cli {
-  display: none;
-}
-html[data-variant="tb-cli"] .hero-cli {
-  display: block;
+/* ---------- Theme toggle ---------- */
+.theme-toggle {
+  border: 2px solid var(--color-ink);
+  font-weight: 700;
 }
 
 /* ---------- Switcher overlay (preview only): neutral so it never reads as part of a design ---------- */
@@ -385,7 +319,7 @@ html[data-variant="tb-cli"] .hero-cli {
   outline-offset: -3px;
 }
 
-/* Command line hero (tb-cli) */
+/* Command prompt in the hero (HeroPrompt) */
 .cli-screen {
   max-height: 14rem;
   overflow-y: auto;
@@ -400,10 +334,10 @@ html[data-variant="tb-cli"] .hero-cli {
   font-family: var(--font-sans);
 }
 .cli-in {
-  color: var(--color-accent);
+  color: #c6f432;
 }
 .cli-out {
-  color: var(--color-ink);
+  color: #f4f1e8;
 }
 .cli-form {
   display: flex;

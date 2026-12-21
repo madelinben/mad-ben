@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { AWARDS, CLIFTON, INTERESTS, ROLES, SKILLS, STRENGTHS } from "~/data/experience";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { AWARDS, ROLES } from "~/data/experience";
 
 const KIND_LABEL = { work: "Work", education: "Education", volunteering: "Volunteering" } as const;
 
@@ -49,60 +49,11 @@ function Experience() {
           </li>
         ))}
       </ol>
-      <h2 className="font-display mt-14 text-2xl font-bold">Skills</h2>
-      <dl className="mt-4 grid gap-4 sm:grid-cols-2">
-        {SKILLS.map((s) => (
-          <div key={s.group}>
-            <dt className="font-semibold">{s.group}</dt>
-            <dd className="text-ink/80">{s.items.join(", ")}</dd>
-          </div>
-        ))}
-      </dl>
-      <h2 className="font-display mt-14 text-2xl font-bold">Strengths</h2>
-      <ul className="mt-4 grid gap-4 sm:grid-cols-3">
-        {STRENGTHS.map((t) => (
-          <li key={t.title}>
-            <p className="font-semibold">{t.title}</p>
-            <p className="text-ink/80">{t.detail}</p>
-          </li>
-        ))}
-      </ul>
-      <h2 className="font-display mt-14 text-2xl font-bold">CliftonStrengths</h2>
-      <p className="mt-2 max-w-prose text-ink/80">
-        I took Gallup's CliftonStrengths assessment through work in {CLIFTON.date}. My profile leads
-        with {CLIFTON.lead} themes. My top five:
+      <p className="mt-10">
+        <Link to="/about" className="inline-flex min-h-11 items-center underline">
+          Technical skills and CliftonStrengths are on the About page
+        </Link>
       </p>
-      <ol className="mt-4 grid max-w-prose gap-3">
-        {CLIFTON.top5.map((t, i) => (
-          <li key={t.name} className="flex gap-3">
-            <span aria-hidden="true" className="font-display text-xl font-bold text-accent">
-              {i + 1}
-            </span>
-            <p>
-              <span className="font-semibold">{t.name}.</span> {t.how}
-            </p>
-          </li>
-        ))}
-      </ol>
-      <p className="mt-4 max-w-prose">
-        <span className="font-semibold">Next five:</span> {CLIFTON.next5.join(", ")}.
-      </p>
-      <p className="mt-2 max-w-prose text-sm text-ink/70">
-        Descriptions are in my own words. CliftonStrengths® is a trademark of Gallup, Inc.{" "}
-        <a className="underline" href="https://www.gallup.com/cliftonstrengths/en/252137/home.aspx">
-          About the assessment
-        </a>
-        .
-      </p>
-      <h2 className="font-display mt-14 text-2xl font-bold">Away from the keyboard</h2>
-      <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-        {INTERESTS.map((i) => (
-          <li key={i.title}>
-            <p className="font-semibold">{i.title}</p>
-            <p className="text-ink/80">{i.detail}</p>
-          </li>
-        ))}
-      </ul>
       <h2 className="font-display mt-14 text-2xl font-bold">Awards</h2>
       <ul className="mt-4 space-y-2">
         {AWARDS.map((a) => (
