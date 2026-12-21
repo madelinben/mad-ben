@@ -49,7 +49,7 @@ export const PROJECTS: readonly Project[] = [
     sub: "booker",
     title: "Booker Flowers & Gifts",
     blurb:
-      "Order dashboard, driver route planner and shop for a florist. Grew from my internship. Demo data.",
+      "Delivery manager for a florist: vans, drivers, route planning with lunch breaks and UK drivers’ hours checks. Grew from my internship. Demo data.",
     category: "client",
     target: "https://madelinben.github.io/booker-flower-and-gifts-storefront/",
     repo: "madelinben/booker-flower-and-gifts-storefront",
