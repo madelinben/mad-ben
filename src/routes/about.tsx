@@ -1,10 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Portrait } from "~/components/Portrait";
 
 export const Route = createFileRoute("/about")({
   head: () => ({ meta: [{ title: "About | mad-ben.dev" }] }),
   component: () => (
     <>
-      <h1 className="font-display text-4xl font-bold">About</h1>
+      <div className="flex flex-wrap items-center gap-6">
+        <Portrait />
+        <h1 className="font-display text-4xl font-bold">About</h1>
+      </div>
       <div className="mt-4 max-w-prose space-y-4">
         <p>
           I am Ben, a full stack web developer and Software Engineering graduate of Liverpool John

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Portrait } from "~/components/Portrait";
 
 const email = import.meta.env.VITE_SERVICE_EMAIL as string | undefined;
 
@@ -6,7 +7,10 @@ export const Route = createFileRoute("/contact")({
   head: () => ({ meta: [{ title: "Contact | mad-ben.dev" }] }),
   component: () => (
     <>
-      <h1 className="font-display text-4xl font-bold">Contact</h1>
+      <div className="flex flex-wrap items-center gap-6">
+        <Portrait />
+        <h1 className="font-display text-4xl font-bold">Contact</h1>
+      </div>
       <ul className="mt-4 max-w-prose space-y-3">
         {email && (
           <li>
