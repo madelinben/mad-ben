@@ -3,7 +3,8 @@ import type { Project } from "~/data/projects";
 import { track } from "~/lib/analytics";
 
 export function ProjectCard({ p }: { p: Project }) {
-  const href = p.view ?? p.target ?? (p.comingSoon ? null : `https://${p.sub}.mad-ben.dev`);
+  const alias = p.comingSoon ? null : `https://${p.sub}.mad-ben.dev`;
+  const href = p.view ?? p.target ?? alias;
   return (
     <li className="card flex flex-col gap-2 rounded-lg border border-ink/20 p-4 transition-colors hover:border-accent">
       <h3 className="font-display text-lg font-semibold">{p.title}</h3>

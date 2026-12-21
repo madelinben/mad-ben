@@ -1,7 +1,13 @@
 import { ChevronLeft, ChevronRight, Palette } from "lucide-react";
 import { useEffect, useState } from "react";
 import { track } from "~/lib/analytics";
-import { currentVariant, DEFAULT_VARIANT, setVariant, VARIANTS, type VariantId } from "~/lib/variants";
+import {
+  currentVariant,
+  DEFAULT_VARIANT,
+  setVariant,
+  VARIANTS,
+  type VariantId,
+} from "~/lib/variants";
 
 /** Floating overlay to flip between design variants. Preview builds only. */
 export function VariantSwitcher() {

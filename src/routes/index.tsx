@@ -94,7 +94,9 @@ function Home() {
         className="tile tile-tools scroll-mt-4"
         data-label="~/tools"
       >
-        <p className="eyebrow text-sm uppercase tracking-widest text-accent">Live and free to use</p>
+        <p className="eyebrow text-sm uppercase tracking-widest text-accent">
+          Live and free to use
+        </p>
         <h2 id="tools-title" className="font-display mt-2 text-3xl font-bold">
           Tools and projects
         </h2>
@@ -109,7 +111,9 @@ function Home() {
           ))}
         </ul>
 
-        <h3 className="font-display mt-8 text-xl font-bold">Built for clubs and local businesses</h3>
+        <h3 className="font-display mt-8 text-xl font-bold">
+          Built for clubs and local businesses
+        </h3>
         <p className="mt-1 max-w-prose text-sm text-ink/80">
           Sites for my run club, a Chester coffee trailer and the florist where I did my internship.
         </p>
