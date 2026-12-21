@@ -172,9 +172,6 @@ html[data-variant="brutalist"] h2 {
   text-transform: uppercase;
   letter-spacing: -0.01em;
 }
-html[data-variant="brutalist"] .site-header {
-  border-bottom: 3px solid var(--color-ink);
-}
 html[data-variant="brutalist"] .home {
   gap: 1.5rem;
 }
@@ -259,7 +256,7 @@ html[data-variant="brutalist"] .ticker {
   padding: 0.6rem 0;
 }
 .ticker-track span::after {
-  content: "★";
+  content: "★" / "";
   margin-left: 2.5rem;
 }
 @keyframes ticker {
@@ -302,7 +299,7 @@ html[data-variant="terminal"] body::after {
   background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.18) 2px 3px);
 }
 html[data-variant="terminal"] .site-logo::before {
-  content: "~/";
+  content: "~/" / "";
   color: var(--color-accent);
 }
 html[data-variant="terminal"] .home {
@@ -319,7 +316,7 @@ html[data-variant="terminal"] .tile {
   padding: 3rem 1.5rem 1.5rem;
 }
 html[data-variant="terminal"] .tile::before {
-  content: "● ● ●   " attr(data-label);
+  content: "● ● ●   " attr(data-label) / "";
   position: absolute;
   inset: 0 0 auto;
   padding: 0.4rem 0.75rem;
@@ -329,10 +326,10 @@ html[data-variant="terminal"] .tile::before {
   font-size: 0.75rem;
 }
 html[data-variant="terminal"] .eyebrow::before {
-  content: "$ ";
+  content: "$ " / "";
 }
 html[data-variant="terminal"] .tile h2::before {
-  content: "## ";
+  content: "## " / "";
   color: var(--color-accent);
 }
 html[data-variant="terminal"] .hero-title {
@@ -370,10 +367,10 @@ html[data-variant="terminal"] .btn {
   border-radius: 0;
 }
 html[data-variant="terminal"] .btn::before {
-  content: "[";
+  content: "[" / "";
 }
 html[data-variant="terminal"] .btn::after {
-  content: "]";
+  content: "]" / "";
 }
 html[data-variant="terminal"] .chip {
   border-radius: 0;
