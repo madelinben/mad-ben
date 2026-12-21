@@ -42,6 +42,8 @@ export const ROLES: readonly Role[] = [
       "Planned independent features, scheduled Agile sprints and organised the documentation workflow and development pipelines.",
       "Secured connections to integrated endpoints with verified user access levels.",
       "Wrote a routine script to collect, organise and store order data from a third-party source.",
+      "Became my final year project: a Python scraper feeding a React and Node dashboard for packing, delivery progress and customer email updates.",
+      "Later rebuilt it as a full shop, admin dashboard and driver route planner (TanStack Start on Cloudflare).",
     ],
   },
   {
@@ -115,7 +117,7 @@ export const INTERESTS: readonly { title: string; detail: string }[] = [
   {
     title: "Running",
     detail:
-      "Weekly with CHSTR, a Chester run club, working on pacing. Plus parkrun, Strava and the university Running Society.",
+      "Weekly with CHSTR, a Chester run club, working on pacing, and I built the club website and merch shop. Plus parkrun, Strava and the university Running Society.",
   },
   {
     title: "Football and padel",

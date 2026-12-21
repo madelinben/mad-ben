@@ -7,6 +7,7 @@ export const Route = createFileRoute("/")({ component: Home });
 
 const PLATFORMS = PROJECTS.filter((p) => p.category === "platform");
 const TRY_NOW = PROJECTS.filter((p) => p.featured);
+const CLIENT = PROJECTS.filter((p) => p.category === "client");
 const NOW = ROLES[0];
 const STACK = [
   "TypeScript",
@@ -104,6 +105,16 @@ function Home() {
         <h3 className="font-display mt-8 text-xl font-bold">Platforms</h3>
         <ul className="mt-3 grid gap-4 sm:grid-cols-2">
           {PLATFORMS.map((p) => (
+            <ProjectCard key={p.sub} p={p} />
+          ))}
+        </ul>
+
+        <h3 className="font-display mt-8 text-xl font-bold">Built for clubs and local businesses</h3>
+        <p className="mt-1 max-w-prose text-sm text-ink/80">
+          Sites for my run club, a Chester coffee trailer and the florist where I did my internship.
+        </p>
+        <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {CLIENT.map((p) => (
             <ProjectCard key={p.sub} p={p} />
           ))}
         </ul>

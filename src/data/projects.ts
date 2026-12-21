@@ -1,4 +1,11 @@
-export type ProjectCategory = "games" | "running" | "organise" | "hobbies" | "social" | "platform";
+export type ProjectCategory =
+  | "games"
+  | "running"
+  | "organise"
+  | "hobbies"
+  | "social"
+  | "platform"
+  | "client";
 
 export type Project = {
   /** Subdomain label: <sub>.mad-ben.dev */
@@ -14,12 +21,39 @@ export type Project = {
   featured?: boolean;
   /** Public repos only. Private repos have no Source link (it would 404 for visitors). */
   repo?: string;
+  /** No public site yet: the card says so instead of linking to a dead address. */
+  comingSoon?: boolean;
 };
 
 const GOT = "https://get-out-there.app";
 
 /** Single source of truth: portfolio grid AND <sub>.mad-ben.dev redirects. */
 export const PROJECTS: readonly Project[] = [
+  {
+    sub: "chstr",
+    title: "CHSTR Run & Social",
+    blurb: "Website and merch shop for my Chester run club. Astro with a Shopify storefront.",
+    category: "client",
+    target: "https://madelinben.github.io/chstr-run-and-social-storefront/",
+    repo: "madelinben/chstr-run-and-social-storefront",
+  },
+  {
+    sub: "eire-coffee",
+    title: "Éire Coffee Co.",
+    blurb: "Site, stop calendar, event booking and Shopify shop for a Chester coffee trailer.",
+    category: "client",
+    target: "https://madelinben.github.io/eire-coffee-storefront/",
+    repo: "madelinben/eire-coffee-storefront",
+  },
+  {
+    sub: "booker",
+    title: "Booker Flowers & Gifts",
+    blurb:
+      "Shop, order dashboard and driver route planner for a Liverpool florist. Grew from my internship.",
+    category: "client",
+    repo: "madelinben/booker-flower-and-gifts-storefront",
+    comingSoon: true,
+  },
   {
     sub: "get-out-there",
     title: "Get Out There",

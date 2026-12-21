@@ -11,6 +11,7 @@ export const Route = createFileRoute("/projects/")({
 
 const LABELS: Record<ProjectCategory, string> = {
   platform: "Platforms",
+  client: "Built for clubs and local businesses",
   games: "Games and scoring",
   running: "Running and fitness",
   organise: "Organise",
