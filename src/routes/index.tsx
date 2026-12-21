@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { HeroPrompt } from "~/components/HeroPrompt";
 import { ProjectCard } from "~/components/ProjectCard";
 import { INTERESTS, ROLES, STRENGTHS } from "~/data/experience";
 import { PROJECTS } from "~/data/projects";
@@ -51,6 +52,7 @@ function Home() {
             Jump to the tools
           </a>
         </div>
+        <HeroPrompt />
       </section>
 
       <aside aria-labelledby="glance" className="tile tile-glance" data-label="whoami">

@@ -78,270 +78,148 @@
   }
 }
 
-/* ---------- 2. Bento: dark modular tiles with a pointer spotlight ---------- */
-html[data-variant="bento"] {
-  color-scheme: dark;
-  --color-paper: #0b0d12;
-  --color-ink: #e8eaf0;
-  --color-accent: #7cc4ff;
-  --font-display: "SF Pro Display", "Segoe UI Variable Display", system-ui, sans-serif;
-  --tile: #12151c;
-  --reveal: bento-in;
-}
-@keyframes bento-in {
-  from {
-    opacity: 0;
-    transform: scale(0.94);
-  }
-}
-html[data-variant="bento"] .font-display {
-  letter-spacing: -0.03em;
-}
-html[data-variant="bento"] .home {
-  gap: 1rem;
-}
-@media (min-width: 1024px) {
-  html[data-variant="bento"] .home > .tile-work,
-  html[data-variant="bento"] .home > .tile-beyond {
-    grid-column: span 3;
-  }
-}
-html[data-variant="bento"] .tile,
-html[data-variant="bento"] .card {
-  overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 0.08);
-  border-radius: 1.5rem;
-  background:
-    radial-gradient(
-      320px circle at var(--mx, -999px) var(--my, -999px),
-      rgb(124 196 255 / 0.14),
-      transparent 70%
-    ),
-    var(--tile);
-  padding: 1.75rem;
-  margin: 0;
-  transition:
-    border-color 0.2s,
-    transform 0.2s;
-}
-html[data-variant="bento"] .card {
-  border-radius: 1rem;
-  padding: 1.25rem;
-  background:
-    radial-gradient(
-      220px circle at var(--mx, -999px) var(--my, -999px),
-      rgb(124 196 255 / 0.18),
-      transparent 70%
-    ),
-    #181c25;
-}
-html[data-variant="bento"] .tile-hero {
-  padding: 2.5rem;
-}
-html[data-variant="bento"] .tile:hover,
-html[data-variant="bento"] .card:hover {
-  border-color: rgb(124 196 255 / 0.4);
-}
-html[data-variant="bento"] .btn {
-  border-radius: 999px;
-}
-html[data-variant="bento"] .hero-title {
-  background: linear-gradient(90deg, #fff, #7cc4ff);
-  background-clip: text;
-  color: transparent;
-}
-
-/* ---------- 3. Neo-brutalist: thick borders, hard shadows, colour blocks ---------- */
-html[data-variant="brutalist"] {
-  --color-paper: #fffbe6;
+/* ---------- Round 2: Terminal × Brutalist hybrids (round 1 winners combined) ----------
+   tb-light  : the hybrid. Cream paper, mono type, 3px borders, hard shadows, window title bars.
+   tb-dark   : same structure, dark with lime. Tests: light vs dark.
+   tb-blocks : tb-light with colour-block tiles. Tests: single accent vs loud colour.
+   tb-cli    : tb-dark with a working command prompt in the hero. Tests: interactive hero.
+*/
+html[data-variant^="tb-"] {
+  --font-display: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --font-sans: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --color-paper: #f4f1e8;
   --color-ink: #111111;
-  --color-accent: #a82600;
-  --font-display: "Arial Black", "Helvetica Neue", Arial, sans-serif;
-  --font-sans: "Helvetica Neue", Arial, system-ui, sans-serif;
-  --hard: 6px 6px 0 var(--color-ink);
+  --color-accent: #0b6b2c;
+  --fill: #c6f432;
+  --bar: #111111;
+  --bar-ink: #f4f1e8;
+  --shadow: #111111;
   --reveal: brute-in;
+}
+html[data-variant="tb-dark"],
+html[data-variant="tb-cli"] {
+  color-scheme: dark;
+  --color-paper: #0e0e0e;
+  --color-ink: #f4f1e8;
+  --color-accent: #c6f432;
+  --bar: #c6f432;
+  --bar-ink: #0e0e0e;
+  --shadow: #c6f432;
+}
+html[data-variant="tb-blocks"] {
+  --color-accent: #a82600;
 }
 @keyframes brute-in {
   from {
     opacity: 0;
-    transform: translate(-40px, 0) rotate(-1.5deg);
+    transform: translate(-32px, 0) rotate(-1deg);
   }
 }
-html[data-variant="brutalist"] h1,
-html[data-variant="brutalist"] h2 {
+
+/* Type */
+html[data-variant^="tb-"] h1,
+html[data-variant^="tb-"] h2 {
   text-transform: uppercase;
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
-html[data-variant="brutalist"] .home {
+html[data-variant^="tb-"] .site-logo::before {
+  content: "~/" / "";
+  color: var(--color-accent);
+}
+html[data-variant^="tb-"] .eyebrow::before {
+  content: "$ " / "";
+}
+html[data-variant^="tb-"] .tile h2::before {
+  content: "## " / "";
+  color: var(--color-accent);
+}
+
+/* Tiles as hard-edged terminal windows */
+html[data-variant^="tb-"] .home {
   gap: 1.5rem;
 }
 @media (min-width: 1024px) {
-  html[data-variant="brutalist"] .home > .tile-work {
+  html[data-variant^="tb-"] .home > .tile-work {
     grid-column: span 4;
   }
-  html[data-variant="brutalist"] .home > .tile-beyond {
+  html[data-variant^="tb-"] .home > .tile-beyond {
     grid-column: span 2;
   }
 }
-html[data-variant="brutalist"] .tile,
-html[data-variant="brutalist"] .card {
+html[data-variant^="tb-"] .tile {
   border: 3px solid var(--color-ink);
   border-radius: 0;
-  box-shadow: var(--hard);
-  padding: 1.75rem;
+  background: var(--color-paper);
+  box-shadow: 6px 6px 0 var(--shadow);
+  padding: 3.25rem 1.5rem 1.5rem;
   margin: 0;
+}
+html[data-variant^="tb-"] .tile::before {
+  content: "■ ■ ■  " attr(data-label) / "";
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 0.35rem 0.75rem;
+  background: var(--bar);
+  color: var(--bar-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+html[data-variant^="tb-"] .card {
+  border: 2px solid var(--color-ink);
+  border-radius: 0;
+  background: var(--color-paper);
+  box-shadow: 4px 4px 0 var(--shadow);
   transition:
     transform 0.12s,
     box-shadow 0.12s;
 }
-html[data-variant="brutalist"] .card {
-  background: var(--color-paper);
-  box-shadow: 4px 4px 0 var(--color-ink);
-  padding: 1rem;
-}
-html[data-variant="brutalist"] .card:hover {
+html[data-variant^="tb-"] .card:hover {
   transform: translate(-3px, -3px);
-  box-shadow: 7px 7px 0 var(--color-ink);
+  box-shadow: 7px 7px 0 var(--shadow);
 }
-html[data-variant="brutalist"] .tile-hero {
-  background: #ffd23f;
-}
-html[data-variant="brutalist"] .tile-glance {
-  background: #ff8fab;
-}
-html[data-variant="brutalist"] .tile-tools {
-  background: #7ae0ff;
-}
-html[data-variant="brutalist"] .tile-work {
-  background: #b8f2a0;
-}
-html[data-variant="brutalist"] .tile-talk {
-  --color-ink: #fffbe6;
-  --color-paper: #111111;
-  --color-accent: #ffd23f;
-  background: #111111;
-  color: #fffbe6;
-  box-shadow: 6px 6px 0 #a82600;
-}
-html[data-variant="brutalist"] .btn {
+html[data-variant^="tb-"] .btn {
   border: 3px solid var(--color-ink);
   border-radius: 0;
-  box-shadow: 3px 3px 0 var(--color-ink);
-  text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--shadow);
   font-weight: 800;
+  text-transform: uppercase;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
 }
-html[data-variant="brutalist"] .btn:hover {
+html[data-variant^="tb-"] .btn:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 var(--color-ink);
+  box-shadow: 5px 5px 0 var(--shadow);
 }
-html[data-variant="brutalist"] .chip {
+html[data-variant^="tb-"] .btn-primary {
+  background: var(--fill);
+  color: #111111;
+}
+html[data-variant^="tb-"] .btn::before {
+  content: "[" / "";
+}
+html[data-variant^="tb-"] .btn::after {
+  content: "]" / "";
+}
+html[data-variant^="tb-"] .chip {
   border: 2px solid var(--color-ink);
   border-radius: 0;
-  background: var(--color-paper);
   font-weight: 700;
 }
-html[data-variant="brutalist"] .ticker {
-  display: block;
-  overflow: hidden;
-  border-block: 3px solid var(--color-ink);
-  background: var(--color-ink);
-  color: #ffd23f;
-  font-family: var(--font-display);
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.ticker-track {
-  display: inline-flex;
-  gap: 2.5rem;
-  padding: 0.6rem 0;
-}
-.ticker-track span::after {
-  content: "★" / "";
-  margin-left: 2.5rem;
-}
-@keyframes ticker {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  html[data-variant="brutalist"] .ticker-track {
-    animation: ticker 28s linear infinite;
-  }
-}
 
-/* ---------- 4. Terminal: monospace CLI, typed headline, window chrome ---------- */
-html[data-variant="terminal"] {
-  color-scheme: dark;
-  --color-paper: #0a0e0a;
-  --color-ink: #c9f7c0;
-  --color-accent: #6dff7a;
-  --font-display: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-  --font-sans: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-  --reveal: crt-in;
+/* Typed headline with a block caret */
+html[data-variant^="tb-"] .hero-title {
+  font-size: clamp(2rem, 8vw, 3.25rem);
 }
-@keyframes crt-in {
-  0% {
-    opacity: 0;
-  }
-  30% {
-    opacity: 0.6;
-  }
-  45% {
-    opacity: 0.2;
-  }
-}
-html[data-variant="terminal"] body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.18) 2px 3px);
-}
-html[data-variant="terminal"] .site-logo::before {
-  content: "~/" / "";
-  color: var(--color-accent);
-}
-html[data-variant="terminal"] .home {
-  gap: 1.5rem;
-}
-html[data-variant="terminal"] .tile,
-html[data-variant="terminal"] .card {
-  border: 1px solid color-mix(in oklab, var(--color-accent) 45%, transparent);
-  border-radius: 0.25rem;
-  background: #0d130d;
-  margin: 0;
-}
-html[data-variant="terminal"] .tile {
-  padding: 3rem 1.5rem 1.5rem;
-}
-html[data-variant="terminal"] .tile::before {
-  content: "● ● ●   " attr(data-label) / "";
-  position: absolute;
-  inset: 0 0 auto;
-  padding: 0.4rem 0.75rem;
-  border-bottom: 1px solid color-mix(in oklab, var(--color-accent) 45%, transparent);
-  background: #142014;
-  color: color-mix(in oklab, var(--color-ink) 75%, transparent);
-  font-size: 0.75rem;
-}
-html[data-variant="terminal"] .eyebrow::before {
-  content: "$ " / "";
-}
-html[data-variant="terminal"] .tile h2::before {
-  content: "## " / "";
-  color: var(--color-accent);
-}
-html[data-variant="terminal"] .hero-title {
-  font-size: clamp(2rem, 8vw, 3rem);
-}
-html[data-variant="terminal"] .hero-title::after {
+html[data-variant^="tb-"] .hero-title::after {
   content: "";
   display: inline-block;
   width: 0.55em;
-  height: 1em;
+  height: 0.9em;
   margin-left: 0.15em;
-  vertical-align: -0.1em;
+  vertical-align: -0.05em;
   background: var(--color-accent);
 }
 @keyframes type {
@@ -355,109 +233,82 @@ html[data-variant="terminal"] .hero-title::after {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-variant="terminal"] .hero-title {
+  html[data-variant^="tb-"] .hero-title {
     width: fit-content;
     animation: type 1.4s steps(14) 0.2s both;
   }
-  html[data-variant="terminal"] .hero-title::after {
+  html[data-variant^="tb-"] .hero-title::after {
     animation: blink 1s steps(1) infinite;
   }
 }
-html[data-variant="terminal"] .btn {
-  border-radius: 0;
-}
-html[data-variant="terminal"] .btn::before {
-  content: "[" / "";
-}
-html[data-variant="terminal"] .btn::after {
-  content: "]" / "";
-}
-html[data-variant="terminal"] .chip {
-  border-radius: 0;
-}
 
-/* ---------- 5. Aurora: floating glass over slow-moving colour light ---------- */
-html[data-variant="aurora"] {
-  color-scheme: dark;
-  --color-paper: #0a0a18;
-  --color-ink: #f1f0ff;
-  --color-accent: #c4b5fd;
-  --font-display: "SF Pro Display", "Segoe UI Variable Display", system-ui, sans-serif;
-  --reveal: aurora-in;
+/* Ticker band */
+html[data-variant^="tb-"] .ticker {
+  display: block;
+  overflow: hidden;
+  border: 3px solid var(--color-ink);
+  background: #111111;
+  color: #c6f432;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
-@keyframes aurora-in {
-  from {
-    opacity: 0;
-    filter: blur(12px);
-    transform: translateY(16px);
-  }
+.ticker-track {
+  display: inline-flex;
+  gap: 2.5rem;
+  padding: 0.6rem 0;
 }
-html[data-variant="aurora"] body::before {
-  content: "";
-  position: fixed;
-  inset: -20%;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(40% 35% at 20% 25%, rgb(109 40 217 / 0.6), transparent 70%),
-    radial-gradient(35% 30% at 80% 20%, rgb(14 165 233 / 0.45), transparent 70%),
-    radial-gradient(45% 40% at 60% 80%, rgb(219 39 119 / 0.45), transparent 70%);
-  filter: blur(40px);
+.ticker-track span::after {
+  content: "■" / "";
+  margin-left: 2.5rem;
 }
-@keyframes aurora-drift {
+@keyframes ticker {
   to {
-    transform: translate3d(6%, -4%, 0) rotate(8deg) scale(1.1);
+    transform: translateX(-50%);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-variant="aurora"] body::before {
-    animation: aurora-drift 22s ease-in-out infinite alternate;
+  html[data-variant^="tb-"] .ticker-track {
+    animation: ticker 28s linear infinite;
   }
 }
-html[data-variant="aurora"] .hero-title {
-  font-weight: 300;
-  letter-spacing: -0.04em;
-  background: linear-gradient(90deg, #f1f0ff, #c4b5fd 50%, #7dd3fc);
-  background-clip: text;
-  color: transparent;
+
+/* Faint scanlines on the dark ones */
+html[data-variant="tb-dark"] body::after,
+html[data-variant="tb-cli"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.2) 2px 3px);
 }
-html[data-variant="aurora"] .home {
-  gap: 1.25rem;
+
+/* tb-blocks: loud colour tiles, black contact tile */
+html[data-variant="tb-blocks"] .tile-hero {
+  background: #ffd23f;
 }
-html[data-variant="aurora"] .tile,
-html[data-variant="aurora"] .card {
-  border: 1px solid rgb(255 255 255 / 0.14);
-  border-radius: 1.75rem;
-  background:
-    radial-gradient(
-      300px circle at var(--mx, -999px) var(--my, -999px),
-      rgb(255 255 255 / 0.08),
-      transparent 70%
-    ),
-    rgb(10 10 24 / 0.5);
-  backdrop-filter: blur(16px);
-  padding: 1.75rem;
-  margin: 0;
-  box-shadow: 0 20px 60px rgb(0 0 0 / 0.35);
+html[data-variant="tb-blocks"] .tile-glance {
+  background: #ff8fab;
 }
-html[data-variant="aurora"] .card {
-  border-radius: 1.25rem;
-  padding: 1.25rem;
-  box-shadow: none;
+html[data-variant="tb-blocks"] .tile-tools {
+  background: #7ae0ff;
 }
-@media (min-width: 1024px) {
-  html[data-variant="aurora"] .home > .tile-work,
-  html[data-variant="aurora"] .home > .tile-beyond {
-    grid-column: span 3;
-  }
+html[data-variant="tb-blocks"] .tile-work {
+  background: #b8f2a0;
 }
-html[data-variant="aurora"] .btn {
-  border-radius: 999px;
-  border-color: rgb(255 255 255 / 0.3);
+html[data-variant="tb-blocks"] .tile-talk {
+  --color-ink: #f4f1e8;
+  --color-paper: #111111;
+  --color-accent: #c6f432;
+  --shadow: #a82600;
 }
-html[data-variant="aurora"] .btn-primary {
-  background: linear-gradient(90deg, #c4b5fd, #7dd3fc);
-  color: #0a0a18;
+
+/* tb-cli: the command prompt only shows here */
+.hero-cli {
+  display: none;
+}
+html[data-variant="tb-cli"] .hero-cli {
+  display: block;
 }
 
 /* ---------- Switcher overlay (preview only): neutral so it never reads as part of a design ---------- */
@@ -532,4 +383,66 @@ html[data-variant="aurora"] .btn-primary {
 .variant-switcher :focus-visible {
   outline: 3px solid #7cc4ff;
   outline-offset: -3px;
+}
+
+/* Command line hero (tb-cli) */
+.cli-screen {
+  max-height: 14rem;
+  overflow-y: auto;
+  border: 2px solid var(--color-ink);
+  background: #050505;
+  padding: 0.75rem;
+  font-size: 0.85rem;
+}
+.cli-screen pre {
+  margin: 0 0 0.35rem;
+  white-space: pre-wrap;
+  font-family: var(--font-sans);
+}
+.cli-in {
+  color: var(--color-accent);
+}
+.cli-out {
+  color: var(--color-ink);
+}
+.cli-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  border: 2px solid var(--color-ink);
+  padding-left: 0.75rem;
+}
+.cli-label {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+.cli-form input {
+  min-height: 44px;
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: var(--color-ink);
+  outline-offset: -3px;
+}
+.cli-form button,
+.cli-quick button {
+  min-height: 44px;
+  padding: 0 1rem;
+  background: var(--fill);
+  color: #111111;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.cli-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.cli-quick button {
+  border: 2px solid var(--color-ink);
+  background: transparent;
+  color: var(--color-ink);
+  text-transform: none;
 }

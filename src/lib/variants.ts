@@ -2,28 +2,28 @@
 export const VARIANTS = [
   {
     id: "editorial",
-    name: "Editorial",
-    blurb: "Warm paper and serif headings. The current site, kept as the control.",
+    name: "Editorial (control)",
+    blurb: "Warm paper and serif headings. The original site, kept to compare against.",
   },
   {
-    id: "bento",
-    name: "Bento",
-    blurb: "Dark modular tiles with a pointer spotlight.",
+    id: "tb-light",
+    name: "Terminal brutal",
+    blurb: "Round 1 winners combined: mono type, hard borders and shadows, window bars.",
   },
   {
-    id: "brutalist",
-    name: "Neo-brutalist",
-    blurb: "Thick borders, hard shadows, loud colour blocks and a ticker.",
+    id: "tb-dark",
+    name: "Terminal brutal dark",
+    blurb: "Same structure on black with lime. Tests light against dark.",
   },
   {
-    id: "terminal",
-    name: "Terminal",
-    blurb: "Monospace command line, typed headline and window chrome.",
+    id: "tb-blocks",
+    name: "Terminal brutal colour",
+    blurb: "Light hybrid with loud colour-block tiles. Tests one accent against many.",
   },
   {
-    id: "aurora",
-    name: "Aurora",
-    blurb: "Floating glass panels over slow-moving colour light.",
+    id: "tb-cli",
+    name: "Command line",
+    blurb: "Dark hybrid with a working prompt in the hero. Tests an interactive hero.",
   },
 ] as const;
 

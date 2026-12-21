@@ -1,6 +1,5 @@
 import { createRootRoute, HeadContent, Link, Outlet, Scripts } from "@tanstack/react-router";
 import { CookieConsent } from "~/components/CookieConsent";
-import { PointerGlow } from "~/components/PointerGlow";
 import { Shell } from "~/components/Shell";
 import { VariantSwitcher } from "~/components/VariantSwitcher";
 import { bootScript, SHOW_SWITCHER } from "~/lib/variants";
@@ -69,7 +68,6 @@ export const Route = createRootRoute({
           <Outlet />
         </Shell>
         <CookieConsent />
-        <PointerGlow />
         {SHOW_SWITCHER && <VariantSwitcher />}
         <Scripts />
       </body>
