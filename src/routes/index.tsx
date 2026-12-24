@@ -87,9 +87,9 @@ function Home() {
       {/* Decorative ticker, shown only by variants that use it. */}
       <div className="ticker" aria-hidden="true">
         <div className="ticker-track">
-          {[...STACK, ...STACK].map((t, i) => (
-            <span key={`${t}-${i}`}>{t}</span>
-          ))}
+          {["first", "second"].flatMap((copy) =>
+            STACK.map((t) => <span key={`${copy}-${t}`}>{t}</span>),
+          )}
         </div>
       </div>
 
