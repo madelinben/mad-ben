@@ -1,6 +1,9 @@
-import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import { createRootRoute, HeadContent, Link, Outlet, Scripts } from "@tanstack/react-router";
 import { CookieConsent } from "~/components/CookieConsent";
 import { Shell } from "~/components/Shell";
+import { VariantSwitcher } from "~/components/VariantSwitcher";
+import { THEME_BOOT } from "~/lib/theme";
+import { bootScript, SHOW_SWITCHER, VARIANTS } from "~/lib/variants";
 import "~/styles/app.css";
 
 const SITE = "https://mad-ben.dev";
@@ -19,9 +22,13 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "canonical", href: SITE },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.svg`, type: "image/svg+xml" },
     ],
     scripts: [
+      // Design variant before first paint (split test), see lib/variants.ts.
+      { children: bootScript() },
+      // Light / Dark / System before first paint, see lib/theme.ts.
+      { children: THEME_BOOT },
       // Consent Mode v2: denied by default, before any analytics script can load.
       {
         children:
@@ -48,14 +55,14 @@ export const Route = createRootRoute({
     <>
       <h1 className="font-display text-4xl font-bold">Page not found</h1>
       <p className="mt-3">
-        <a className="underline" href="/">
+        <Link className="underline" to="/">
           Go home
-        </a>
+        </Link>
       </p>
     </>
   ),
   component: () => (
-    <html lang="en-GB">
+    <html lang="en-GB" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -64,6 +71,7 @@ export const Route = createRootRoute({
           <Outlet />
         </Shell>
         <CookieConsent />
+        {SHOW_SWITCHER && VARIANTS.length > 1 && <VariantSwitcher />}
         <Scripts />
       </body>
     </html>

@@ -1,0 +1,82 @@
+name: PR preview
+
+# Opt-in: add the "preview" label to a pull request to publish a static copy at
+#   https://madelinben.github.io/mad-ben/pr-preview/pr-<number>/
+# Remove the label or close the PR to delete it. Same-repo PRs only.
+# GitHub Pages only: no Cloudflare access, no secrets, no deploy. Production still ships from deploy.yml.
+# One-time setup: Settings -> Pages -> Source "Deploy from a branch" -> gh-pages (root).
+
+on:
+  pull_request:
+    types: [labeled, unlabeled, synchronize, reopened, closed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    if: >
+      github.event.pull_request.head.repo.full_name == github.repository && (
+        github.event.action == 'closed' ||
+        (github.event.action == 'unlabeled' && github.event.label.name == 'preview') ||
+        (github.event.action == 'labeled' && github.event.label.name == 'preview') ||
+        ((github.event.action == 'synchronize' || github.event.action == 'reopened') &&
+          contains(github.event.pull_request.labels.*.name, 'preview'))
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Decide deploy or remove
+        id: mode
+        run: |
+          if [ "${{ github.event.action }}" = "closed" ] || [ "${{ github.event.action }}" = "unlabeled" ]; then
+            echo "action=remove" >> "$GITHUB_OUTPUT"
+          else
+            echo "action=deploy" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.mode.outputs.action == 'deploy'
+        uses: pnpm/action-setup@v4
+
+      - if: steps.mode.outputs.action == 'deploy'
+        uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+
+      - if: steps.mode.outputs.action == 'deploy'
+        run: pnpm install --frozen-lockfile
+
+      # Static SPA build under the preview sub-path (see vite.config.ts PREVIEW_BASE).
+      - name: Build static preview
+        if: steps.mode.outputs.action == 'deploy'
+        env:
+          PREVIEW_BASE: /mad-ben/pr-preview/pr-${{ github.event.pull_request.number }}/
+          VITE_SERVICE_EMAIL: ${{ secrets.VITE_SERVICE_EMAIL }}
+          VITE_PREVIEW: "1"
+        run: |
+          pnpm build
+          [ -f dist/client/index.html ] || cp dist/client/_shell.html dist/client/index.html
+          # Pages only honours a 404.html at the site root, not in this sub-folder, so deep links
+          # (/projects, /about ...) need a real file: copy the SPA shell into one folder per route.
+          for f in src/routes/*.tsx; do
+            n=$(basename "$f" .tsx)
+            case "$n" in __root|index) continue ;; esac
+            mkdir -p "dist/client/$n" && cp dist/client/index.html "dist/client/$n/index.html"
+          done
+          for d in src/routes/*/; do
+            n=$(basename "$d")
+            mkdir -p "dist/client/$n" && cp dist/client/index.html "dist/client/$n/index.html"
+          done
+          cp dist/client/index.html dist/client/404.html
+
+      - name: Publish or remove preview
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: dist/client
+          action: ${{ steps.mode.outputs.action }}

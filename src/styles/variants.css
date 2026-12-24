@@ -1,0 +1,438 @@
+/*
+  Site design: "Terminal brutal colour", the round 2 winner (docs/design/split-tests.md).
+  Mono type, hard 3px frames with offset shadows, terminal title bars, typed headline, stack ticker,
+  and loud colour-block tiles that stay light in both themes. Theme tokens: app.css (light / dark).
+  Split-test variants, when a round is running, override this on html[data-variant].
+  Motion only runs when the visitor has not asked for reduced motion.
+*/
+
+/* ---------- Home layout ---------- */
+.home {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 768px) {
+  .home {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .home > * {
+    grid-column: 1 / -1;
+  }
+  .home > .tile-hero {
+    grid-column: span 4;
+  }
+  .home > .tile-glance {
+    grid-column: span 2;
+    align-self: start;
+  }
+}
+@media (min-width: 1024px) {
+  .home > .tile-work {
+    grid-column: span 4;
+  }
+  .home > .tile-beyond {
+    grid-column: span 2;
+  }
+}
+
+/* ---------- Type ---------- */
+h1,
+h2 {
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.site-logo::before {
+  content: "~/" / "";
+  color: var(--color-accent);
+}
+.eyebrow::before {
+  content: "$ " / "";
+}
+.tile h2::before {
+  content: "## " / "";
+  color: var(--color-accent);
+}
+
+/* ---------- Tiles: light colour blocks framed like terminal windows ---------- */
+.tile {
+  position: relative;
+  /* Tiles keep dark text in both themes; the frame follows the page. */
+  --color-ink: #111111;
+  --color-paper: #f4f1e8;
+  --color-accent: #a82600;
+  --shadow: #111111;
+  border: 3px solid var(--frame);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 6px 6px 0 var(--frame);
+  padding: 3.25rem 1.5rem 1.5rem;
+}
+.tile::before {
+  content: "■ ■ ■  " attr(data-label) / "";
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 0.35rem 0.75rem;
+  background: #111111;
+  color: #f4f1e8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.tile-hero {
+  background: #ffd23f;
+}
+.tile-glance {
+  background: #ff8fab;
+}
+.tile-tools {
+  background: #7ae0ff;
+}
+.tile-work {
+  background: #b8f2a0;
+}
+.tile-talk {
+  --color-ink: #f4f1e8;
+  --color-paper: #111111;
+  --color-accent: #c6f432;
+  --shadow: #a82600;
+  background: #111111;
+}
+html[data-theme="dark"] .tile-talk {
+  --color-ink: #111111;
+  --color-paper: #f4f1e8;
+  --color-accent: #a82600;
+  --shadow: #111111;
+  background: #c6f432;
+}
+
+/* ---------- Cards, buttons, chips ---------- */
+.card {
+  border: 2px solid var(--color-ink);
+  border-radius: 0;
+  background: var(--color-paper);
+  box-shadow: 4px 4px 0 var(--shadow);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 var(--shadow);
+}
+.btn {
+  border: 3px solid var(--color-ink);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--shadow);
+  font-weight: 800;
+  text-transform: uppercase;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--shadow);
+}
+.btn-primary {
+  background: var(--fill);
+  color: #111111;
+}
+.btn::before {
+  content: "[" / "";
+}
+.btn::after {
+  content: "]" / "";
+}
+.chip {
+  border: 2px solid var(--color-ink);
+  border-radius: 0;
+  font-weight: 700;
+}
+
+/* ---------- Typed headline with a block caret ---------- */
+.hero-title {
+  font-size: clamp(2rem, 8vw, 3.25rem);
+}
+.hero-title::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.9em;
+  margin-left: 0.15em;
+  vertical-align: -0.05em;
+  background: var(--color-accent);
+}
+@keyframes type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-title {
+    width: fit-content;
+    animation: type 1.4s steps(14) 0.2s both;
+  }
+  .hero-title::after {
+    animation: blink 1s steps(1) infinite;
+  }
+}
+
+/* ---------- Ticker band ---------- */
+.ticker {
+  overflow: hidden;
+  border: 3px solid var(--frame);
+  background: #111111;
+  color: #c6f432;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ticker-track {
+  display: inline-flex;
+  gap: 2.5rem;
+  padding: 0.6rem 0;
+}
+.ticker-track span::after {
+  content: "■" / "";
+  margin-left: 2.5rem;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Motion: scroll reveal and ticker ---------- */
+@keyframes brute-in {
+  from {
+    opacity: 0;
+    transform: translate(-32px, 0) rotate(-1deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-track {
+    animation: ticker 28s linear infinite;
+  }
+  @supports (animation-timeline: view()) {
+    .home > .tile,
+    .card {
+      animation: brute-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+}
+
+/* Faint scanlines in the dark theme */
+html[data-theme="dark"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.2) 2px 3px);
+}
+
+/* ---------- Theme toggle ---------- */
+.theme-toggle {
+  border: 2px solid var(--color-ink);
+  font-weight: 700;
+}
+
+/* ---------- Switcher overlay (preview only): neutral so it never reads as part of a design ---------- */
+.variant-switcher {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  max-width: calc(100vw - 2rem);
+  color: #fff;
+  font: 500 0.875rem/1.3 system-ui, sans-serif;
+}
+.variant-bar,
+.variant-panel {
+  border: 1px solid rgb(255 255 255 / 0.2);
+  background: #16161d;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.35);
+}
+.variant-bar {
+  display: flex;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.variant-bar button {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.variant-bar button:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.variant-name {
+  padding-inline: 0.75rem;
+  border-inline: 1px solid rgb(255 255 255 / 0.2);
+}
+.variant-panel {
+  margin-bottom: 0.5rem;
+  width: min(22rem, calc(100vw - 2rem));
+  border-radius: 1rem;
+  padding: 0.75rem;
+}
+.variant-panel legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+.variant-option {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  border-radius: 0.6rem;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+.variant-option:hover,
+.variant-option:has(input:checked) {
+  background: rgb(255 255 255 / 0.1);
+}
+.variant-option input {
+  margin-top: 0.2rem;
+  accent-color: #7cc4ff;
+}
+.variant-option small {
+  display: block;
+  color: #c8c8d4;
+  font-weight: 400;
+}
+.variant-switcher :focus-visible {
+  outline: 3px solid #7cc4ff;
+  outline-offset: -3px;
+}
+
+/* Command prompt in the hero (HeroPrompt) */
+.cli-screen {
+  max-height: 14rem;
+  overflow-y: auto;
+  border: 2px solid var(--color-ink);
+  background: #050505;
+  padding: 0.75rem;
+  font-size: 0.85rem;
+}
+.cli-screen pre {
+  margin: 0 0 0.35rem;
+  white-space: pre-wrap;
+  font-family: var(--font-sans);
+}
+.cli-in {
+  color: #c6f432;
+}
+.cli-out {
+  color: #f4f1e8;
+}
+.cli-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  border: 2px solid var(--color-ink);
+  padding-left: 0.75rem;
+}
+.cli-label {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+.cli-form input {
+  min-height: 44px;
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: var(--color-ink);
+  outline-offset: -3px;
+}
+.cli-form button,
+.cli-quick button {
+  min-height: 44px;
+  padding: 0 1rem;
+  background: var(--fill);
+  color: #111111;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.cli-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.cli-quick button {
+  border: 2px solid var(--color-ink);
+  background: transparent;
+  color: var(--color-ink);
+  text-transform: none;
+}
+
+/* Live site previews (client work): desktop and phone side by side */
+.preview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+.preview-devices {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1rem;
+}
+.preview-frame {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+}
+/* Device bezels stay dark in both themes. Laptop: screen lid plus a thin base, bottom-aligned with the phone. */
+.preview-desktop .preview-frame {
+  border: 8px solid #1a1a1a;
+  border-bottom-width: 12px;
+  border-radius: 0.6rem 0.6rem 0 0;
+}
+.laptop-base {
+  position: relative;
+  height: 0.6rem;
+  margin: 0 -6%;
+  background: linear-gradient(#3a3a3a, #1a1a1a);
+  border-radius: 0 0 0.6rem 0.6rem;
+}
+.laptop-base::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 42%;
+  width: 16%;
+  height: 0.2rem;
+  background: #555;
+  border-radius: 0 0 0.3rem 0.3rem;
+}
+.preview-phone .preview-frame {
+  border: 6px solid #1a1a1a;
+  border-radius: 1.25rem;
+}
+.preview-devices figcaption {
+  text-align: center;
+}
+.preview-frame iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  transform-origin: 0 0;
+}

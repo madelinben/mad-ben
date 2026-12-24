@@ -1,5 +1,7 @@
-import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { type ReactNode, useEffect } from "react";
+import { ThemeToggle } from "~/components/ThemeToggle";
+import { track } from "~/lib/analytics";
 
 const NAV = [
   { to: "/projects", label: "Projects" },
@@ -9,6 +11,8 @@ const NAV = [
 ] as const;
 
 export function Shell({ children }: { children: ReactNode }) {
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  useEffect(() => track("design_view", { path }), [path]);
   return (
     <>
       <a
@@ -17,11 +21,11 @@ export function Shell({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-5">
-        <Link to="/" className="font-display text-xl font-bold tracking-tight">
+      <header className="site-header mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-5">
+        <Link to="/" className="site-logo font-display text-xl font-bold tracking-tight">
           mad-ben<span className="text-accent">.dev</span>
         </Link>
-        <nav aria-label="Main" className="flex gap-1">
+        <nav aria-label="Main" className="flex flex-wrap items-center gap-1">
           {NAV.map((n) => (
             <Link
               key={n.to}
@@ -31,12 +35,13 @@ export function Shell({ children }: { children: ReactNode }) {
               {n.label}
             </Link>
           ))}
+          <ThemeToggle />
         </nav>
       </header>
       <main id="main" className="mx-auto max-w-5xl px-4 pb-24">
         {children}
       </main>
-      <footer className="mx-auto flex max-w-5xl flex-wrap gap-x-5 gap-y-2 border-t border-ink/20 px-4 py-8 text-sm">
+      <footer className="site-footer mx-auto flex max-w-5xl flex-wrap gap-x-5 gap-y-2 border-t border-ink/20 px-4 py-8 text-sm">
         <Link to="/privacy">Privacy</Link>
         <Link to="/cookies">Cookies</Link>
         <Link to="/accessibility">Accessibility</Link>

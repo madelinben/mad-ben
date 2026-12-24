@@ -1,5 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ROLES, SKILLS } from "~/data/experience";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { AWARDS, ROLES } from "~/data/experience";
+
+const KIND_LABEL = { work: "Work", education: "Education", volunteering: "Volunteering" } as const;
 
 export const Route = createFileRoute("/experience")({
   head: () => ({ meta: [{ title: "Experience | mad-ben.dev" }] }),
@@ -10,13 +12,32 @@ function Experience() {
   return (
     <>
       <h1 className="font-display text-4xl font-bold">Experience</h1>
-      <ol className="mt-8 space-y-10">
-        {ROLES.map((r) => (
-          <li key={r.title + r.org}>
-            <h2 className="font-display text-2xl font-bold">{r.title}</h2>
-            <p className="text-sm text-ink/70">
-              {r.org} · {r.period}
+      <p className="mt-2 max-w-prose text-ink/80">
+        The journey so far, newest first: from volunteering and a degree to a florist's delivery app and
+        full stack work on ecommerce, email and AI.
+      </p>
+      <ol className="mt-10 border-l-2 border-ink/20 pl-6 sm:pl-10">
+        {ROLES.map((r, i) => (
+          <li
+            key={r.title + r.org}
+            className="timeline-item relative pb-12 last:pb-0"
+            style={{ animationDelay: `${i * 120}ms` }}
+          >
+            <span
+              aria-hidden="true"
+              className={`absolute top-1.5 -left-[calc(1.5rem+7px)] size-3 rounded-full border-2 border-accent sm:-left-[calc(2.5rem+7px)] ${
+                i === 0 ? "bg-accent" : "bg-paper"
+              }`}
+            />
+            <p className="text-sm font-semibold uppercase tracking-widest text-accent">
+              {r.period}
+              <span className="sr-only">, </span>
+              <span className="ml-2 font-normal normal-case tracking-normal text-ink/70">
+                {KIND_LABEL[r.kind]}
+              </span>
             </p>
+            <h2 className="font-display mt-1 text-2xl font-bold">{r.title}</h2>
+            <p className="text-sm text-ink/70">{r.org}</p>
             <p className="mt-2 max-w-prose">{r.summary}</p>
             {r.highlights.length > 0 && (
               <ul className="mt-3 max-w-prose list-disc space-y-1 pl-5">
@@ -28,15 +49,24 @@ function Experience() {
           </li>
         ))}
       </ol>
-      <h2 className="font-display mt-14 text-2xl font-bold">Skills</h2>
-      <dl className="mt-4 grid gap-4 sm:grid-cols-2">
-        {SKILLS.map((s) => (
-          <div key={s.group}>
-            <dt className="font-semibold">{s.group}</dt>
-            <dd className="text-ink/80">{s.items.join(", ")}</dd>
-          </div>
+      <p className="mt-10">
+        <Link to="/about" className="inline-flex min-h-11 items-center underline">
+          Technical skills and CliftonStrengths are on the About page
+        </Link>
+      </p>
+      <h2 className="font-display mt-14 text-2xl font-bold">Awards</h2>
+      <ul className="mt-4 space-y-2">
+        {AWARDS.map((a) => (
+          <li key={a.title}>
+            <span className="font-semibold">{a.title}</span>
+            <span className="text-ink/70">
+              {" "}
+              · {a.org} · {a.date}
+            </span>
+            <span className="block text-ink/80">{a.detail}</span>
+          </li>
         ))}
-      </dl>
+      </ul>
     </>
   );
 }
