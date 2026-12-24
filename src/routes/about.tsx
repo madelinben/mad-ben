@@ -31,9 +31,8 @@ function About() {
           </p>
           <p>
             I like owning a feature from idea to production, keeping things fast, reliable and
-            accessible, and working closely with the people who use it. Years of retail,
-            hospitality and youth leadership taught me to communicate clearly and pull a team
-            together.
+            accessible, and working closely with the people who use it. Years of retail, hospitality
+            and youth leadership taught me to communicate clearly and pull a team together.
           </p>
         </div>
       </section>

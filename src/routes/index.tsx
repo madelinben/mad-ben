@@ -208,8 +208,7 @@ function Home() {
           Say hello
         </h2>
         <p className="mt-2 max-w-prose text-ink/80">
-          Hiring, collaborating or just curious about something here? Find me on LinkedIn or
-          GitHub.
+          Hiring, collaborating or just curious about something here? Find me on LinkedIn or GitHub.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <a href="https://www.linkedin.com/in/madelinben/" className={PRIMARY}>
