@@ -7,6 +7,7 @@ import tsConfigPaths from "vite-tsconfig-paths";
 
 // GitHub Pages PR preview only (see .github/workflows/preview.yml): a static SPA build under a
 // sub-path, no Worker. The production Cloudflare build ignores these.
+declare const process: { env: { PREVIEW_BASE?: string } };
 const PREVIEW_BASE = process.env.PREVIEW_BASE;
 
 export default defineConfig({
