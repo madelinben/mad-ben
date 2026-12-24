@@ -1,0 +1,62 @@
+name: Pages (main)
+
+# Publishes a static copy of main to https://madelinben.github.io/mad-ben/
+# Leaves pr-preview/ alone. GitHub Pages only: no Cloudflare access. Production ships from deploy.yml.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-main
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: Build static site
+        env:
+          PREVIEW_BASE: /mad-ben/
+          VITE_SERVICE_EMAIL: ${{ secrets.VITE_SERVICE_EMAIL }}
+          VITE_PREVIEW: "1"
+        run: |
+          pnpm build
+          [ -f dist/client/index.html ] || cp dist/client/_shell.html dist/client/index.html
+          # One index.html per route so deep links work without a server.
+          for f in src/routes/*.tsx; do
+            n=$(basename "$f" .tsx)
+            case "$n" in __root|index) continue ;; esac
+            mkdir -p "dist/client/$n" && cp dist/client/index.html "dist/client/$n/index.html"
+          done
+          for d in src/routes/*/; do
+            n=$(basename "$d")
+            mkdir -p "dist/client/$n" && cp dist/client/index.html "dist/client/$n/index.html"
+          done
+          cp dist/client/index.html dist/client/404.html
+      - name: Publish to gh-pages root
+        run: |
+          git fetch --depth=1 origin gh-pages
+          git worktree add -B gh-pages ../pages FETCH_HEAD
+          find ../pages -mindepth 1 -maxdepth 1 ! -name .git ! -name pr-preview -exec rm -rf {} +
+          cp -r dist/client/. ../pages/
+          touch ../pages/.nojekyll
+          cd ../pages
+          git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions -c user.email=github-actions@github.com commit -m "Deploy main to Pages"
+          for i in 1 2 3; do
+            git push origin gh-pages && exit 0
+            git pull --rebase origin gh-pages
+          done
+          exit 1
