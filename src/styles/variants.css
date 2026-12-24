@@ -227,6 +227,14 @@ html[data-theme="dark"] .tile-talk {
       animation-timeline: view();
       animation-range: entry 0% cover 25%;
     }
+    html[data-variant="cards-fade"] .home > .tile,
+    html[data-variant="cards-fade"] .card {
+      animation-name: rise;
+    }
+    html[data-variant="cards-still"] .home > .tile,
+    html[data-variant="cards-still"] .card {
+      animation: none;
+    }
   }
 }
 

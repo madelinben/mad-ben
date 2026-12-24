@@ -47,7 +47,15 @@ variant attribute). The Command line prompt from `tb-cli` was kept and is part o
 Light, dark and system themes were added (`lib/theme.ts`, header toggle): colour tiles stay light islands in both;
 the page, frames and shadows flip.
 
-## Round 3 candidates (not built yet)
+## Round 3: card motion
+
+| Variant | Question |
+| --- | --- |
+| `terminal-colour` | Control: cards slide in from the left |
+| `cards-fade` | Is a gentle rise and fade better? |
+| `cards-still` | Is no scroll animation better? |
+
+## Later candidates (not built yet)
 
 Each changes one thing against the winner:
 
