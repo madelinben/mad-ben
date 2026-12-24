@@ -1,0 +1,54 @@
+name: Cloudflare security
+
+# Applies the security baseline in scripts/cloudflare/rules.mjs (TLS settings, Bot Fight Mode,
+# WAF custom rules, rate limiting rule). Two jobs:
+#   plan   always runs, read-only (CLOUDFLARE_AUDIT_TOKEN), prints the diff in the run summary.
+#   apply  runs only when you tick "apply", and only after a reviewer approves the
+#          `cloudflare-security` environment. Uses CLOUDFLARE_SECURITY_TOKEN, stored ONLY in that environment.
+# Rules we own are marked "mad-ben: " in their description; other rules are left alone.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Apply the plan (needs environment approval). Leave off for a dry run."
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-security
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Plan (dry run)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - run: node --test scripts/cloudflare/*.test.mjs
+      - run: node scripts/cloudflare/security.mjs plan
+        env:
+          CLOUDFLARE_AUDIT_TOKEN: ${{ secrets.CLOUDFLARE_AUDIT_TOKEN }}
+
+  apply:
+    name: Apply
+    needs: plan
+    if: ${{ inputs.apply }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: cloudflare-security
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - run: node scripts/cloudflare/security.mjs apply
+        env:
+          CLOUDFLARE_SECURITY_TOKEN: ${{ secrets.CLOUDFLARE_SECURITY_TOKEN }}

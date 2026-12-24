@@ -8,6 +8,12 @@ const SECURITY_HEADERS: Record<string, string> = {
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "X-Frame-Options": "DENY",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+  // public/_headers only reaches static assets, so server-rendered pages need their CSP here.
+  "Content-Security-Policy":
+    "object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
+  // shortcut: report-only until the live console is clean, then enforce.
+  "Content-Security-Policy-Report-Only":
+    "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.google-analytics.com; font-src 'self' data:; frame-src https://madelinben.github.io",
 };
 
 const hostAndSecurity = createMiddleware({ type: "request" }).server(async ({ next, request }) => {
