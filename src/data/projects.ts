@@ -51,7 +51,8 @@ export const PROJECTS: readonly Project[] = [
     blurb:
       "Delivery manager for a florist: vans, drivers, route planning with lunch breaks and UK drivers’ hours checks. Grew from my internship. Demo data.",
     category: "client",
-    target: "https://madelinben.github.io/booker-flower-and-gifts-storefront/",
+    // shortcut: PR 2 preview, gone if PR 2 closes. Use the root once that repo publishes main.
+    target: "https://madelinben.github.io/booker-flower-and-gifts-storefront/pr-preview/pr-2/",
     repo: "madelinben/booker-flower-and-gifts-storefront",
   },
   {

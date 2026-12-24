@@ -3,7 +3,17 @@ export const VARIANTS = [
   {
     id: "terminal-colour",
     name: "Terminal brutal colour",
-    blurb: "Round 2 winner, now the site design. Add round 3 challengers here.",
+    blurb: "Round 2 winner and round 3 control: cards slide in from the left.",
+  },
+  {
+    id: "cards-fade",
+    name: "Cards fade up",
+    blurb: "A short rise and fade instead of the sideways slide.",
+  },
+  {
+    id: "cards-still",
+    name: "Cards still",
+    blurb: "No scroll animation.",
   },
 ] as const;
 
