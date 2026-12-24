@@ -65,10 +65,7 @@ function Projects() {
               <p className="mt-1 text-sm text-ink/80">{a.blurb}</p>
               <div className="mt-2 flex flex-wrap gap-3">
                 {a.view && (
-                  <a
-                    className="inline-flex min-h-11 items-center gap-1 underline"
-                    href={a.view}
-                  >
+                  <a className="inline-flex min-h-11 items-center gap-1 underline" href={a.view}>
                     View <span className="sr-only">{a.title}</span>
                     <ExternalLink size={14} aria-hidden="true" />
                   </a>

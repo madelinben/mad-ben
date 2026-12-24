@@ -13,7 +13,7 @@
     "build": "vite build",
     "ts-check": "tsc --noEmit",
     "lint": "biome check ./src",
-    "test": "vitest run"
+    "test": "vitest run src"
   },
   "dependencies": {
     "@cloudflare/vite-plugin": "1.42.3",
@@ -43,7 +43,8 @@
     "overrides": {
       "undici": ">=7.30.1",
       "sharp": ">=0.35.5",
-      "tinypool": ">=2.1.2"
+      "tinypool": ">=2.1.2",
+      "ws": "^8.23.0"
     }
   }
 }

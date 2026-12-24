@@ -114,13 +114,14 @@ export function HeroPrompt() {
         />
         <button type="submit">Run</button>
       </form>
-      <div className="cli-quick" aria-label="Quick commands">
+      <fieldset className="cli-quick">
+        <legend className="sr-only">Quick commands</legend>
         {QUICK.map((q) => (
           <button key={q} type="button" onClick={() => run(q)}>
             {q}
           </button>
         ))}
-      </div>
+      </fieldset>
     </div>
   );
 }

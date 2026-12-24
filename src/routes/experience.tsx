@@ -13,8 +13,8 @@ function Experience() {
     <>
       <h1 className="font-display text-4xl font-bold">Experience</h1>
       <p className="mt-2 max-w-prose text-ink/80">
-        The journey so far, newest first: from volunteering and a degree to a florist's delivery app and
-        full stack work on ecommerce, email and AI.
+        The journey so far, newest first: from volunteering and a degree to a florist's delivery app
+        and full stack work on ecommerce, email and AI.
       </p>
       <ol className="mt-10 border-l-2 border-ink/20 pl-6 sm:pl-10">
         {ROLES.map((r, i) => (

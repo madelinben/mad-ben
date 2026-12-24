@@ -17,9 +17,9 @@ function Frame({ src, title, width, height }: FrameProps) {
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const fit = () => setScale(el.clientWidth / width);
-    fit();
-    const ro = new ResizeObserver(fit);
+    const resize = () => setScale(el.clientWidth / width);
+    resize();
+    const ro = new ResizeObserver(resize);
     ro.observe(el);
     return () => ro.disconnect();
   }, [width]);

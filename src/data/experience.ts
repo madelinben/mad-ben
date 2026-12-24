@@ -163,8 +163,14 @@ export const CLIFTON = {
       name: "Developer",
       how: "Spots and backs other people's growth, as a youth leader and when onboarding new staff.",
     },
-    { name: "Learner", how: "Energised by the process of picking up new tools, stacks and subjects." },
-    { name: "Input", how: "Curious and thorough: gathers information and resources before deciding." },
+    {
+      name: "Learner",
+      how: "Energised by the process of picking up new tools, stacks and subjects.",
+    },
+    {
+      name: "Input",
+      how: "Curious and thorough: gathers information and resources before deciding.",
+    },
   ],
   next5: ["Strategic", "Achiever", "Arranger", "Analytical", "Includer"],
 } as const;

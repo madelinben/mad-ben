@@ -87,9 +87,9 @@ function Home() {
       {/* Decorative ticker, shown only by variants that use it. */}
       <div className="ticker" aria-hidden="true">
         <div className="ticker-track">
-          {[...STACK, ...STACK].map((t, i) => (
-            <span key={`${t}-${i}`}>{t}</span>
-          ))}
+          {["first", "second"].flatMap((copy) =>
+            STACK.map((t) => <span key={`${copy}-${t}`}>{t}</span>),
+          )}
         </div>
       </div>
 
@@ -208,8 +208,7 @@ function Home() {
           Say hello
         </h2>
         <p className="mt-2 max-w-prose text-ink/80">
-          Hiring, collaborating or just curious about something here? Find me on LinkedIn or
-          GitHub.
+          Hiring, collaborating or just curious about something here? Find me on LinkedIn or GitHub.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <a href="https://www.linkedin.com/in/madelinben/" className={PRIMARY}>
